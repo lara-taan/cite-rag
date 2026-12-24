@@ -15,4 +15,5 @@ pypdf==7.4.2
 pytest==9.2.0
 PyYAML==6.0.5
 requests==2.34.2
+snowballstemmer==3.2.1
 urllib3==2.8.1

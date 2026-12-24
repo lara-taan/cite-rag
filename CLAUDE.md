@@ -70,8 +70,8 @@ enough to impress recruiters for AI Engineer roles.
 | 1. Setup and documents | Done 2026-12-24: 10 PDFs downloaded and verified; public repo https://github.com/lara-taan/rag-project |
 | 2. Processing | Done 2026-12-24: 1,405 passages from 10 documents (commit 09f69bc) |
 | 3. Test set | Done 2026-12-24: 125 questions (dev 56, test 69), all 69 test questions reviewed by the AI assistant at the user's request |
-| 4. Baseline | Next: explain and wait for approval |
-| 5. Better retrieval | Not started |
+| 4. Baseline | Done 2026-12-24: BM25 on dev, Recall@10 0.837, MRR 0.569 (English 0.946 / 0.667, French 0.500 / 0.268) |
+| 5. Better retrieval | Next: explain and wait for approval |
 | 6. Answers | Not started |
 | 7. Product | Not started |
 | 8. CV packaging | Not started |
@@ -169,7 +169,27 @@ Record each decision here with its reason.
     only short quotes, with attribution, under CC BY-SA 4.0 because of Saboor
     Yaraghi (`data/qa/SOURCES.md`).
 
+- **BM25 baseline (step 4):** written by hand (`src/bm25.py`), tested against a
+  hand calculation. English and French stop words are removed. Six
+  configurations were run on dev (stemming on/off, three k1/b pairs), chosen by
+  Recall@10, then MRR: no stemming, k1 1.2, b 0.75. The gaps between
+  configurations are about 1-5 questions out of 45, so the choice is weakly
+  supported.
+- **Metrics:** Recall@k is 1 if any relevant passage is in the top k; for
+  two-passage questions it is the share of evidence pieces found. MRR uses the
+  first relevant passage. 95% intervals come from resampling the questions.
+- **The test set has not been scored.** Every method, BM25 included, is scored
+  on it once, at the end of step 5.
+
 ## Known failures
+
+- Step 4 (see `results/retrieval/bm25_failures.md`): 6 of the 9 dev misses at 10
+  are French questions. 2 others are incomplete labels, left unchanged so as not
+  to favour BM25: in step 5, complete labels from the top passages of every
+  method (pooling), for all methods alike.
+- BM25's top score separates answerable from unanswerable English dev questions
+  fairly well (AUC 0.837, 34 vs 9) but the ranges overlap, and there are only 2
+  unanswerable French dev questions: not enough for "I don't know" by itself.
 
 - Step 2 (see `results/processing/inspection.md`): footnotes, figure captions
   and table labels stay inline as noise; one reading-order glitch near an

@@ -1,0 +1,46 @@
+id,doc_id,type,language,first_relevant_rank,recall@10,top_passage
+q001,alkaldi-2022,single,en,8,1.0,alkaldi-2022-0096
+q003,alkaldi-2022,single,en,8,1.0,alkaldi-2022-0024
+q005,alkaldi-2022,multi,en,1,0.5,alkaldi-2022-0036
+q006,alkaldi-2022,single,en,1,1.0,alkaldi-2022-0031
+q009,alkaldi-2022,single,en,2,1.0,alkaldi-2022-0118
+q011,ghadami-2024,single,fr,not found,0.0,ghadami-2024-0066
+q012,ghadami-2024,single,en,1,1.0,ghadami-2024-0092
+q018,ghadami-2024,single,en,2,1.0,ghadami-2024-0010
+q021,hadadi-2025,single,fr,3,1.0,hadadi-2025-0064
+q024,hadadi-2025,single,en,2,1.0,hadadi-2025-0124
+q027,hadadi-2025,single,en,14,0.0,hadadi-2025-0208
+q030,hadadi-2025,multi,en,2,0.6666666666666666,hadadi-2025-0173
+q032,hadadi-2025,single,fr,not found,0.0,
+q033,hadadi-2025,single,fr,10,1.0,hadadi-2025-0107
+q034,hadadi-2025,single,en,3,1.0,hadadi-2025-0042
+q036,kulik-2024,single,fr,not found,0.0,
+q040,kulik-2024,single,en,2,1.0,kulik-2024-0014
+q042,kulik-2024,multi,en,2,1.0,kulik-2024-0026
+q046,luitel-2023,single,en,6,1.0,luitel-2023-0012
+q047,luitel-2023,single,fr,2,1.0,sayers-2021-0120
+q049,luitel-2023,single,en,1,1.0,luitel-2023-0004
+q050,pathak-2025,single,en,10,1.0,pathak-2025-0065
+q052,pathak-2025,multi,en,1,1.0,pathak-2025-0045
+q053,pathak-2025,single,en,6,1.0,pathak-2025-0047
+q058,saboor-yaraghi-2025,single,fr,76,0.0,saboor-yaraghi-2025-0112
+q062,saboor-yaraghi-2025,single,fr,not found,0.0,saboor-yaraghi-2025-0219
+q063,saboor-yaraghi-2025,single,en,1,1.0,saboor-yaraghi-2025-0011
+q064,sayers-2021,single,en,1,1.0,sayers-2021-0147
+q067,sayers-2021,single,en,1,1.0,sayers-2021-0017
+q069,sayers-2021,single,en,1,1.0,sayers-2021-0169
+q070,sayers-2021,single,en,2,1.0,sayers-2021-0012
+q075,sayers-2021,single,en,1,1.0,sayers-2021-0097
+q077,sayers-2021,single,en,1,1.0,sayers-2021-0116
+q079,stilwell-2024,single,fr,1,1.0,stilwell-2024-0093
+q083,stilwell-2024,single,en,1,1.0,stilwell-2024-0053
+q084,stilwell-2024,single,en,1,1.0,stilwell-2024-0171
+q086,stilwell-2024,single,fr,2,1.0,stilwell-2024-0119
+q087,stilwell-2024,single,en,3,1.0,stilwell-2024-0173
+q088,stilwell-2024,multi,fr,2,0.5,stilwell-2024-0180
+q089,stilwell-2024,single,en,1,1.0,stilwell-2024-0018
+q091,stilwell-2024,single,en,1,1.0,stilwell-2024-0043
+q093,wu-2024,single,en,4,1.0,wu-2024-0037
+q094,wu-2024,single,en,2,1.0,wu-2024-0021
+q097,wu-2024,single,en,1,1.0,wu-2024-0034
+q098,wu-2024,single,en,1,1.0,wu-2024-0080

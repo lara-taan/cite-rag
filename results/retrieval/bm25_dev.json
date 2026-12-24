@@ -1,0 +1,313 @@
+{
+  "date": "2026-12-24T14:33:33+00:00",
+  "git_commit": "1b80fbc",
+  "split": "dev",
+  "passages_searched": 1405,
+  "settings": {
+    "results_dir": "results/retrieval",
+    "recall_at": [
+      1,
+      3,
+      5,
+      10,
+      20
+    ],
+    "select_by": "recall@10",
+    "grid": {
+      "stem": [
+        false,
+        true
+      ],
+      "k1_b": [
+        [
+          0.9,
+          0.4
+        ],
+        [
+          1.2,
+          0.75
+        ],
+        [
+          1.5,
+          0.75
+        ]
+      ]
+    }
+  },
+  "runs": [
+    {
+      "stem": false,
+      "k1": 0.9,
+      "b": 0.4,
+      "n": 45,
+      "recall@1": 0.356,
+      "recall@3": 0.663,
+      "recall@5": 0.696,
+      "recall@10": 0.804,
+      "recall@20": 0.889,
+      "mrr": 0.548
+    },
+    {
+      "stem": false,
+      "k1": 1.2,
+      "b": 0.75,
+      "n": 45,
+      "recall@1": 0.378,
+      "recall@3": 0.663,
+      "recall@5": 0.696,
+      "recall@10": 0.837,
+      "recall@20": 0.889,
+      "mrr": 0.569
+    },
+    {
+      "stem": false,
+      "k1": 1.5,
+      "b": 0.75,
+      "n": 45,
+      "recall@1": 0.367,
+      "recall@3": 0.663,
+      "recall@5": 0.685,
+      "recall@10": 0.819,
+      "recall@20": 0.889,
+      "mrr": 0.558
+    },
+    {
+      "stem": true,
+      "k1": 0.9,
+      "b": 0.4,
+      "n": 45,
+      "recall@1": 0.333,
+      "recall@3": 0.541,
+      "recall@5": 0.719,
+      "recall@10": 0.73,
+      "recall@20": 0.837,
+      "mrr": 0.505
+    },
+    {
+      "stem": true,
+      "k1": 1.2,
+      "b": 0.75,
+      "n": 45,
+      "recall@1": 0.333,
+      "recall@3": 0.541,
+      "recall@5": 0.674,
+      "recall@10": 0.793,
+      "recall@20": 0.837,
+      "mrr": 0.505
+    },
+    {
+      "stem": true,
+      "k1": 1.5,
+      "b": 0.75,
+      "n": 45,
+      "recall@1": 0.333,
+      "recall@3": 0.541,
+      "recall@5": 0.674,
+      "recall@10": 0.793,
+      "recall@20": 0.837,
+      "mrr": 0.509
+    }
+  ],
+  "best": {
+    "stem": false,
+    "k1": 1.2,
+    "b": 0.75
+  },
+  "overall": {
+    "n": 45,
+    "recall@1": 0.378,
+    "recall@3": 0.663,
+    "recall@5": 0.696,
+    "recall@10": 0.837,
+    "recall@20": 0.889,
+    "mrr": 0.569
+  },
+  "intervals_95": {
+    "overall": {
+      "recall@10": [
+        0.744,
+        0.933
+      ],
+      "mrr": [
+        0.457,
+        0.683
+      ]
+    },
+    "en": {
+      "recall@10": [
+        0.873,
+        1.0
+      ],
+      "mrr": [
+        0.547,
+        0.784
+      ]
+    },
+    "fr": {
+      "recall@10": [
+        0.227,
+        0.773
+      ],
+      "mrr": [
+        0.1,
+        0.485
+      ]
+    }
+  },
+  "seed": 42,
+  "by_language": {
+    "en": {
+      "n": 34,
+      "recall@1": 0.471,
+      "recall@3": 0.745,
+      "recall@5": 0.789,
+      "recall@10": 0.946,
+      "recall@20": 1.0,
+      "mrr": 0.667
+    },
+    "fr": {
+      "n": 11,
+      "recall@1": 0.091,
+      "recall@3": 0.409,
+      "recall@5": 0.409,
+      "recall@10": 0.5,
+      "recall@20": 0.545,
+      "mrr": 0.268
+    }
+  },
+  "by_type": {
+    "multi": {
+      "n": 5,
+      "recall@1": 0.2,
+      "recall@3": 0.567,
+      "recall@5": 0.667,
+      "recall@10": 0.733,
+      "recall@20": 1.0,
+      "mrr": 0.7
+    },
+    "single": {
+      "n": 40,
+      "recall@1": 0.4,
+      "recall@3": 0.675,
+      "recall@5": 0.7,
+      "recall@10": 0.85,
+      "recall@20": 0.875,
+      "mrr": 0.553
+    }
+  },
+  "by_document": {
+    "alkaldi-2022": {
+      "n": 5,
+      "recall@1": 0.3,
+      "recall@3": 0.5,
+      "recall@5": 0.5,
+      "recall@10": 0.9,
+      "recall@20": 1.0,
+      "mrr": 0.55
+    },
+    "ghadami-2024": {
+      "n": 3,
+      "recall@1": 0.333,
+      "recall@3": 0.667,
+      "recall@5": 0.667,
+      "recall@10": 0.667,
+      "recall@20": 0.667,
+      "mrr": 0.5
+    },
+    "hadadi-2025": {
+      "n": 7,
+      "recall@1": 0.0,
+      "recall@3": 0.476,
+      "recall@5": 0.476,
+      "recall@10": 0.667,
+      "recall@20": 0.857,
+      "mrr": 0.263
+    },
+    "kulik-2024": {
+      "n": 3,
+      "recall@1": 0.0,
+      "recall@3": 0.5,
+      "recall@5": 0.667,
+      "recall@10": 0.667,
+      "recall@20": 0.667,
+      "mrr": 0.333
+    },
+    "luitel-2023": {
+      "n": 3,
+      "recall@1": 0.333,
+      "recall@3": 0.667,
+      "recall@5": 0.667,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "mrr": 0.556
+    },
+    "pathak-2025": {
+      "n": 3,
+      "recall@1": 0.167,
+      "recall@3": 0.333,
+      "recall@5": 0.333,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "mrr": 0.422
+    },
+    "saboor-yaraghi-2025": {
+      "n": 3,
+      "recall@1": 0.333,
+      "recall@3": 0.333,
+      "recall@5": 0.333,
+      "recall@10": 0.333,
+      "recall@20": 0.333,
+      "mrr": 0.338
+    },
+    "sayers-2021": {
+      "n": 6,
+      "recall@1": 0.833,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "mrr": 0.917
+    },
+    "stilwell-2024": {
+      "n": 8,
+      "recall@1": 0.625,
+      "recall@3": 0.938,
+      "recall@5": 0.938,
+      "recall@10": 0.938,
+      "recall@20": 1.0,
+      "mrr": 0.792
+    },
+    "wu-2024": {
+      "n": 4,
+      "recall@1": 0.5,
+      "recall@3": 0.75,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "mrr": 0.688
+    }
+  },
+  "top_score_answerable_vs_unanswerable": {
+    "all": {
+      "n_answerable": 45,
+      "n_unanswerable": 11,
+      "median_answerable": 22.28,
+      "median_unanswerable": 17.09,
+      "auc": 0.675
+    },
+    "en": {
+      "n_answerable": 34,
+      "n_unanswerable": 9,
+      "median_answerable": 24.25,
+      "median_unanswerable": 17.33,
+      "auc": 0.837
+    },
+    "fr": {
+      "n_answerable": 11,
+      "n_unanswerable": 2,
+      "median_answerable": 7.14,
+      "median_unanswerable": 13.47,
+      "auc": 0.227
+    }
+  }
+}

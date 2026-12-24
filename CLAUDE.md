@@ -71,8 +71,8 @@ enough to impress recruiters for AI Engineer roles.
 | 2. Processing | Done 2026-12-24: 1,405 passages from 10 documents (commit 09f69bc) |
 | 3. Test set | Done 2026-12-24: 125 questions (dev 56, test 69), all 69 test questions reviewed by the AI assistant at the user's request |
 | 4. Baseline | Done 2026-12-24: BM25 on dev, Recall@10 0.837, MRR 0.569 (English 0.946 / 0.667, French 0.500 / 0.268) |
-| 5. Better retrieval | Next: explain and wait for approval |
-| 6. Answers | Not started |
+| 5. Better retrieval | Done 2026-12-24: hybrid + re-ranker, on test Recall@10 0.936, MRR 0.841 (BM25: 0.773, 0.521) |
+| 6. Answers | Next: explain and wait for approval |
 | 7. Product | Not started |
 | 8. CV packaging | Not started |
 | 9. Optional fine-tuning | Not started |
@@ -178,10 +178,31 @@ Record each decision here with its reason.
 - **Metrics:** Recall@k is 1 if any relevant passage is in the top k; for
   two-passage questions it is the share of evidence pieces found. MRR uses the
   first relevant passage. 95% intervals come from resampling the questions.
-- **The test set has not been scored.** Every method, BM25 included, is scored
-  on it once, at the end of step 5.
+- **Retrieval methods (step 5):** BM25, multilingual-e5-small, multilingual-e5-base,
+  hybrid (BM25 + e5-base, reciprocal rank fusion, constant 10) and hybrid +
+  re-ranker (mmarco-mMiniLMv2, top 20). Models run on CPU, with revisions pinned
+  in `config.yaml` (`retrieval`). Vectors are a cached numpy array: 1,405
+  passages do not need a vector database.
+- **Labels completed by blind pooling:** top 5 of every method, shuffled, method
+  hidden; 986 judgements in `data/qa/pool_judgements.csv`, 67 relevant. BM25 was
+  re-scored on the same labels. Same AI judge as the question writer, mostly
+  from extracts: not an independent check, say so in the README.
+- **The test set was scored once (2026-12-24)**, after the settings (c3eda7c) and
+  the test labels (3afd128) were committed. Do not tune retrieval on it now;
+  `evaluate_retrieval.py test` refuses to run again.
+- **Chosen for the product: hybrid + re-ranker**, for its ranking (test MRR 0.841
+  vs 0.669 for the hybrid). It costs about 6 s per question on this CPU. At
+  Recall@5 the hybrid is almost as good (0.864 vs 0.882) in 0.08 s, so it is the
+  fast fallback. Decide with the generator's speed in step 6.
 
 ## Known failures
+
+- Step 5 (see `results/retrieval/failures.md` and `comparison.md`): the final
+  method misses details (a figure, a chapter number, a setting) when general
+  passages on the topic outrank them, and one half of two-part questions. In
+  English, embeddings alone are not better than BM25. 5 passages are evidence
+  in both splits through labels added after the split. 13 passages exceed the
+  models' 512-token limit and are cut.
 
 - Step 4 (see `results/retrieval/bm25_failures.md`): 6 of the 9 dev misses at 10
   are French questions. 2 others are incomplete labels, left unchanged so as not

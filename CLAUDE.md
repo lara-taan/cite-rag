@@ -63,7 +63,7 @@ enough to impress recruiters for AI Engineer roles.
 
 | Step | Status |
 |---|---|
-| 1. Setup and documents | In progress: skeleton, environment and document list done; waiting for approval of the 10 uO Research items, then download and GitHub push |
+| 1. Setup and documents | Nearly done: 10 PDFs downloaded 2026-12-24, checksums and page counts verified. Left: GitHub repo link and noreply email from the user, then push |
 | 2. Processing | Not started |
 | 3. Test set | Not started |
 | 4. Baseline | Not started |
@@ -110,5 +110,6 @@ Record each decision here with its reason.
 ## To verify
 
 - Each item's PDF shows the same licence as its repository record.
+- `pypdf` reads all 10 PDFs; text quality is not yet checked beyond the first pages.
 - Which theses reprint published papers or third-party figures (step 2).
 - Text extraction quality for each PDF (step 2).

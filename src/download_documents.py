@@ -2,9 +2,9 @@
 
 Run from the project root:  python src/download_documents.py
 
-The first download records each file's SHA-256 checksum and the retrieval date
-in the manifest. Later runs compare against that checksum and warn if the
-document has changed on the website; the local copy is then left untouched.
+Each file is checked against the MD5 checksum that the repository (uO Research)
+publishes for it. A file that doesn't match is not saved, so we never work on a
+corrupted or silently changed copy. Files already present and valid are skipped.
 """
 import csv
 import hashlib
@@ -30,8 +30,8 @@ def write_manifest(path, rows):
         writer.writerows(rows)
 
 
-def sha256(content):
-    return hashlib.sha256(content).hexdigest()
+def md5(content):
+    return hashlib.md5(content).hexdigest()
 
 
 def main():
@@ -42,24 +42,20 @@ def main():
 
     for row in rows:
         target = raw_dir / row["filename"]
-        if target.exists() and sha256(target.read_bytes()) == row["sha256"]:
+        if target.exists() and md5(target.read_bytes()) == row["md5"]:
             print(f"ok        {row['doc_id']}")
             continue
 
         response = requests.get(row["url"], timeout=config["timeout_seconds"])
         response.raise_for_status()
-        checksum = sha256(response.content)
         time.sleep(config["delay_seconds"])
 
-        if row["sha256"] and checksum != row["sha256"]:
-            print(f"CHANGED   {row['doc_id']}: website differs from the recorded version")
-            if target.exists():
-                continue
-        else:
-            row["sha256"] = checksum
-            row["retrieved"] = date.today().isoformat()
-            print(f"saved     {row['doc_id']}")
+        if md5(response.content) != row["md5"]:
+            print(f"MISMATCH  {row['doc_id']}: checksum differs from the repository's, not saved")
+            continue
         target.write_bytes(response.content)
+        row["retrieved"] = date.today().isoformat()
+        print(f"saved     {row['doc_id']}")
 
     write_manifest(manifest_path, rows)
 

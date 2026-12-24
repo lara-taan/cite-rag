@@ -1,11 +1,17 @@
-# Bilingual RAG over public university documents
+# Bilingual RAG over open-licensed AI theses
 
 ## Goal
 
-A French/English question-answering system over public university documents, with:
+A question-answering system over English theses and reports on AI engineering
+topics from uO Research (ruor.uottawa.ca), the University of Ottawa's open
+repository. Users may ask in English or French and get the answer in the same
+language. It has:
 - answers that cite their sources,
 - "I don't know" when the documents don't contain the answer,
-- a faithfulness checker that flags sentences the sources don't support.
+- a faithfulness checker that flags sentences the sources don't support,
+- user uploads: users can add their own documents to ask questions about.
+
+The uO Research documents are the built-in example and the benchmark.
 
 This is a personal CV project (not a university assignment). It should be strong
 enough to impress recruiters for AI Engineer roles.
@@ -14,21 +20,26 @@ enough to impress recruiters for AI Engineer roles.
 
 - Runs on a CPU with free, open models. No paid APIs.
 - Only public documents, nothing behind a student login.
+- Built-in documents: English only, on AI, machine learning, data science or
+  software engineering, readable enough for a fourth-year student to check.
+- Only Creative Commons licences that allow showing passages in a public demo,
+  and we follow their conditions (see Decisions).
 
 ## Plan
 
 1. **Setup and documents**: project folder, Python environment, Git and GitHub
-   repo, and 10-30 public documents.
+   repo, and 5-10 open-licensed documents from uO Research.
 2. **Processing**: extract clean text and split it into passages.
 3. **Test set**: 100-150 questions with correct answers and source passages,
-   including unanswerable ones, split into development and test sets.
+   including unanswerable ones and some questions in French, split into
+   development and test sets.
 4. **Baseline**: BM25 search, measured with Recall@k and MRR.
 5. **Better retrieval**: embeddings, hybrid search and re-ranking, compared in
    one table.
 6. **Answers**: generation with citations and "I don't know", plus the
    faithfulness checker, with a measure of how often the checker is right.
-7. **Product**: FastAPI, simple web app, response-time logging, tests, Docker,
-   and a live demo (for example on Hugging Face Spaces).
+7. **Product**: FastAPI, simple web app with user uploads, response-time
+   logging, tests, Docker, and a live demo (for example on Hugging Face Spaces).
 8. **CV packaging**: README with architecture, results and known failures, and
    CV bullet points.
 9. **Optional**: fine-tune the embedding model or re-ranker (free Google Colab).
@@ -43,8 +54,8 @@ enough to impress recruiters for AI Engineer roles.
 - Fix a random seed and record the configuration of every experiment.
 - Tune on the development set. Use the test set only for final results, with no
   leakage or duplicates between them.
-- Record each document's source URL, language, date and usage permissions.
-  Don't commit documents to the public repo unless their terms allow it.
+- Record each document's source URL, language, date and licence.
+  Never commit the documents to GitHub.
 - Analyze failures, not just scores.
 - Update this file after each step.
 
@@ -52,7 +63,7 @@ enough to impress recruiters for AI Engineer roles.
 
 | Step | Status |
 |---|---|
-| 1. Setup and documents | In progress: skeleton, environment and manifest done; document list awaiting approval, then download and GitHub push |
+| 1. Setup and documents | In progress: skeleton, environment and document list done; waiting for approval of the 10 uO Research items, then download and GitHub push |
 | 2. Processing | Not started |
 | 3. Test set | Not started |
 | 4. Baseline | Not started |
@@ -66,21 +77,38 @@ enough to impress recruiters for AI Engineer roles.
 
 Record each decision here with its reason.
 
-- **Source: University of Ottawa academic regulations.** Officially bilingual,
-  with detailed rules, numbers and deadlines that make good test questions.
-- **20 documents: 6 translated pairs, 4 English only, 4 French only.** The
-  unpaired ones force cross-language retrieval (ask in French, answer in English).
-- **Keep translated pairs in the same split.** Use `pair_id` in
-  `data/documents.csv`; otherwise the same fact could leak from dev to test.
-- **Documents stay out of Git.** No open licence or terms of use were found
-  (checked 2026-12-23), so permissions are "unclear". Also resolve this before
-  the public demo in step 7, which would display passages.
+- **Source: uO Research (ruor.uottawa.ca), 10 English items** (8 theses, 2
+  reports), listed in `data/documents.csv`. Replaces the uOttawa academic
+  regulations (dropped 2026-12-24 at the user's request; never downloaded).
+- **Licences: only CC BY 4.0 and CC BY-SA 4.0** (CC0 would also be fine).
+  NonCommercial and NoDerivatives items were excluded to avoid any doubt about a
+  public demo. Licences were read from each item's `dc.rights.uri` record.
+- **Licence conditions we follow:**
+  - Attribution: every displayed passage shows title, author, link to the item
+    and licence, and the README lists all sources.
+  - Indicate changes: we say passages are extracted text, possibly re-split.
+  - ShareAlike (saboor-yaraghi-2025): content adapted from it is shared under
+    CC BY-SA 4.0.
+  - Third-party material inside a thesis (reprinted papers, figures) may not be
+    covered by the thesis licence. Check in step 2, and exclude such parts from
+    the demo if needed.
+- **Integrity:** downloads are checked against the MD5 checksum that uO Research
+  publishes for each file; a mismatch is not saved.
+- **Documents stay out of Git**, even though the licences would allow it (user's
+  rule).
+- **Language:** built-in documents are English; questions may be English or
+  French, answered in the question's language. The test set includes French
+  questions (cross-language retrieval: French question, English passage).
+- **User uploads** are part of the product (step 7). They are not part of the
+  benchmark.
+- **No suitable teaching materials found:** the open-licensed course materials
+  on uO Research are on other subjects (linear algebra, numerical analysis,
+  chemistry) or NonCommercial. The Umple User Manual (software engineering,
+  CC BY-SA 4.0, 28.5 MB) is a possible extra.
 - **Seed 42**, stored with the other settings in `config.yaml`.
 
 ## To verify
 
-- Raw checksums are stable between downloads of the same page.
-- `document_date`: sections of one regulation have different effective dates;
-  fill this from the downloaded text, not by guessing.
-- The two A-3 pages give different approval years for A-3.1 (English: 2024,
-  French: 2023). Check before writing test questions.
+- Each item's PDF shows the same licence as its repository record.
+- Which theses reprint published papers or third-party figures (step 2).
+- Text extraction quality for each PDF (step 2).

@@ -1,9 +1,11 @@
-# Bilingual RAG over public university documents
+# Question answering over open-licensed AI theses
 
-A French/English question-answering system over public University of Ottawa
-regulations. It aims to cite its sources, say "I don't know" when the documents
-don't contain the answer, and flag sentences the sources don't support. It runs
-on a CPU with free, open models.
+A question-answering system over English theses and reports on AI, machine
+learning and software engineering from uO Research, the University of Ottawa's
+open repository. Questions can be asked in English or French, and the answer
+comes in the same language. It aims to cite its sources, say "I don't know"
+when the documents don't contain the answer, and flag sentences the sources
+don't support. It runs on a CPU with free, open models.
 
 **Status:** in progress (step 1 of 9, setup and documents). No results yet.
 
@@ -17,7 +19,9 @@ This is a personal project, not affiliated with the University of Ottawa.
 
 ## Documents
 
-The documents are not in this repository because we found no licence allowing
-redistribution. `data/documents.csv` lists each source. To fetch them:
+Every document is under a Creative Commons licence (CC BY 4.0 or CC BY-SA 4.0).
+`data/documents.csv` lists the title, author, date, source link and licence of
+each one. The PDFs are not stored in this repository; to fetch them and check
+them against the repository's checksums:
 
     .\.venv\Scripts\python.exe src\download_documents.py

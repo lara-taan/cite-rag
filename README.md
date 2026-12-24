@@ -7,8 +7,6 @@ comes in the same language. It aims to cite its sources, say "I don't know"
 when the documents don't contain the answer, and flag sentences the sources
 don't support. It runs on a CPU with free, open models.
 
-**Status:** in progress. Step 1 of 9 (setup and documents) is done. No results yet.
-
 This is a personal project, not affiliated with the University of Ottawa.
 
 ## Setup (Windows PowerShell, Python 3.11)

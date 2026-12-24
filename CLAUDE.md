@@ -58,6 +58,8 @@ enough to impress recruiters for AI Engineer roles.
   Never commit the documents to GitHub.
 - Analyze failures, not just scores.
 - Update this file after each step.
+- Keep status and progress notes in this file, not in the README. The README
+  is rewritten at the end, when the user asks for it.
 - No Claude or Anthropic attribution in commits or pull requests: no
   Co-Authored-By lines and no "Generated with" lines, ever.
 

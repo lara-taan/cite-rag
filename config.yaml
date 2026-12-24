@@ -17,3 +17,12 @@ processing:
   target_words: 250             # passage length
   overlap_words: 50             # words repeated from the previous passage
   min_words: 40                 # shorter passages are merged into the previous one
+
+questions:
+  answerable_passages: 100      # passages drawn to write answerable questions from
+  min_per_document: 5           # every document gets at least this many
+  multi_passage: 10             # drawn passages that get a second, related passage
+  unanswerable: 25              # questions the documents do not answer
+  french_share: 0.25            # share of questions written in French
+  dev_share: 0.45               # the rest is the test set
+  max_quote_words: 25

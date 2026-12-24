@@ -69,7 +69,7 @@ enough to impress recruiters for AI Engineer roles.
 |---|---|
 | 1. Setup and documents | Done 2026-12-24: 10 PDFs downloaded and verified; public repo https://github.com/lara-taan/rag-project |
 | 2. Processing | Done 2026-12-24: 1,405 passages from 10 documents (commit 09f69bc) |
-| 3. Test set | Next: explain and wait for approval |
+| 3. Test set | In review: 125 questions built and validated (dev 56, test 69); waiting for the user's check of `data/qa/review.csv` |
 | 4. Baseline | Not started |
 | 5. Better retrieval | Not started |
 | 6. Answers | Not started |
@@ -138,6 +138,30 @@ Record each decision here with its reason.
   demo; all are kept in the local benchmark.
 - **Test-set implication:** questions should come mostly from passages with
   `show_in_demo: true`, so the public demo can show the cited passage.
+- **Test set design (step 3, approved 2026-12-24):**
+  - `src/plan_questions.py` draws 100 shown-in-demo passages at random
+    (seed 42, at least 5 per document, the rest in proportion to size), marks
+    10 as two-passage questions, adds 25 unanswerable slots spread over the
+    documents, and draws the language (25% French) within each type, so
+    French questions are not the easy ones.
+  - Questions were drafted by the AI assistant, paraphrased on purpose;
+    French questions have French reference answers. The user reviews them.
+  - Evidence is an exact quote (at most 25 words) with its page, not a passage
+    id. A passage is relevant if it contains a quote, so the test set survives
+    a change of passage length: rerun `src/build_test_set.py`. For two-passage
+    questions each quote is a piece retrieval must find (`evidence_pieces`).
+  - Unanswerable questions are near misses on each document's topic; the proof
+    is a list of regex terms any answer would need (`absent_terms`), checked to
+    have no hit in that document's passages, plus a note on what the document
+    does say (`near_miss`).
+  - Split 45% dev / 55% test. Questions sharing a relevant passage are grouped
+    and kept in one split; groups are assigned greedily (seeded order) to
+    balance document, type and language. The build stops on any quote not
+    found, wrong page, missing slot, duplicate, passage in both splits, or
+    near-duplicate question across splits.
+  - The test set is committed to the public repo (user's decision): it holds
+    only short quotes, with attribution, under CC BY-SA 4.0 because of Saboor
+    Yaraghi (`data/qa/SOURCES.md`).
 
 ## Known failures
 
@@ -145,6 +169,13 @@ Record each decision here with its reason.
   and table labels stay inline as noise; one reading-order glitch near an
   indented quotation; broken URLs; Kulik has no section labels and one
   passage that is only references.
+- Step 3 (see `results/test_set/stats.json`): English questions share on
+  average 62% of their content words with their evidence passage (range
+  14-100%), which may flatter BM25 in step 4; French questions share almost
+  none. Relevant passages are only those containing the exact quote: a
+  passage that says the same thing in other words (abstract, conclusion) is
+  not counted, except where added by hand (`also_answered_by`, one question).
+  Unanswerable proofs check only the question's own document.
 
 ## To verify
 

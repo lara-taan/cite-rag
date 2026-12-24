@@ -1,0 +1,80 @@
+{
+  "questions": 125,
+  "by_split": {
+    "dev": 56,
+    "test": 69
+  },
+  "by_type": {
+    "dev": {
+      "multi": 5,
+      "single": 40,
+      "unanswerable": 11
+    },
+    "test": {
+      "multi": 5,
+      "single": 50,
+      "unanswerable": 14
+    }
+  },
+  "by_language": {
+    "dev": {
+      "en": 43,
+      "fr": 13
+    },
+    "test": {
+      "en": 52,
+      "fr": 17
+    }
+  },
+  "by_document": {
+    "dev": {
+      "alkaldi-2022": 6,
+      "ghadami-2024": 5,
+      "hadadi-2025": 8,
+      "kulik-2024": 5,
+      "luitel-2023": 5,
+      "pathak-2025": 4,
+      "saboor-yaraghi-2025": 3,
+      "sayers-2021": 8,
+      "stilwell-2024": 8,
+      "wu-2024": 4
+    },
+    "test": {
+      "alkaldi-2022": 7,
+      "ghadami-2024": 6,
+      "hadadi-2025": 11,
+      "kulik-2024": 6,
+      "luitel-2023": 5,
+      "pathak-2025": 6,
+      "saboor-yaraghi-2025": 5,
+      "sayers-2021": 8,
+      "stilwell-2024": 8,
+      "wu-2024": 7
+    }
+  },
+  "groups": 124,
+  "largest_group": 2,
+  "relevant_passages_per_answerable_question": {
+    "1": 71,
+    "2": 23,
+    "3": 5,
+    "6": 1
+  },
+  "near_duplicate_pairs_same_split": [],
+  "english_question_word_overlap_with_evidence": {
+    "mean": 0.616,
+    "min": 0.143,
+    "max": 1.0,
+    "n": 76
+  },
+  "seed": 42,
+  "settings": {
+    "answerable_passages": 100,
+    "min_per_document": 5,
+    "multi_passage": 10,
+    "unanswerable": 25,
+    "french_share": 0.25,
+    "dev_share": 0.45,
+    "max_quote_words": 25
+  }
+}

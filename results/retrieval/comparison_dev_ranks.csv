@@ -1,0 +1,46 @@
+id,doc_id,type,language,bm25,e5-small,e5-base,hybrid,hybrid+rerank
+q001,alkaldi-2022,single,en,8,17,11,10,13
+q003,alkaldi-2022,single,en,7,7,3,3,1
+q005,alkaldi-2022,multi,en,1,1,1,1,1
+q006,alkaldi-2022,single,en,1,2,4,1,1
+q009,alkaldi-2022,single,en,2,8,4,3,2
+q011,ghadami-2024,single,fr,not found,99,119,not found,not found
+q012,ghadami-2024,single,en,1,2,2,1,1
+q018,ghadami-2024,single,en,1,1,1,1,1
+q021,hadadi-2025,single,fr,1,1,1,1,1
+q024,hadadi-2025,single,en,1,2,2,1,1
+q027,hadadi-2025,single,en,4,9,7,5,2
+q030,hadadi-2025,multi,en,1,1,1,1,1
+q032,hadadi-2025,single,fr,not found,19,89,not found,not found
+q033,hadadi-2025,single,fr,2,1,1,1,1
+q034,hadadi-2025,single,en,3,23,2,2,1
+q036,kulik-2024,single,fr,not found,2,1,1,5
+q040,kulik-2024,single,en,2,2,1,1,3
+q042,kulik-2024,multi,en,1,1,1,1,1
+q046,luitel-2023,single,en,6,80,152,14,12
+q047,luitel-2023,single,fr,2,1,1,1,1
+q049,luitel-2023,single,en,1,1,1,1,1
+q050,pathak-2025,single,en,10,16,6,6,4
+q052,pathak-2025,multi,en,1,1,2,1,1
+q053,pathak-2025,single,en,6,1,2,2,1
+q058,saboor-yaraghi-2025,single,fr,25,1,1,2,1
+q062,saboor-yaraghi-2025,single,fr,58,3,2,6,1
+q063,saboor-yaraghi-2025,single,en,1,7,31,7,3
+q064,sayers-2021,single,en,1,1,1,1,1
+q067,sayers-2021,single,en,1,1,1,1,1
+q069,sayers-2021,single,en,1,1,1,1,1
+q070,sayers-2021,single,en,2,3,10,3,1
+q075,sayers-2021,single,en,1,1,1,1,1
+q077,sayers-2021,single,en,1,2,3,2,1
+q079,stilwell-2024,single,fr,1,7,4,2,1
+q083,stilwell-2024,single,en,1,1,1,1,1
+q084,stilwell-2024,single,en,1,4,4,1,2
+q086,stilwell-2024,single,fr,2,3,1,1,3
+q087,stilwell-2024,single,en,3,1,1,1,1
+q088,stilwell-2024,multi,fr,2,1,1,1,1
+q089,stilwell-2024,single,en,1,8,1,1,1
+q091,stilwell-2024,single,en,1,1,1,1,1
+q093,wu-2024,single,en,4,21,8,5,6
+q094,wu-2024,single,en,1,1,1,1,1
+q097,wu-2024,single,en,1,1,1,1,1
+q098,wu-2024,single,en,1,1,1,1,1

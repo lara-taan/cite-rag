@@ -157,6 +157,29 @@ def check_and_link(draft, plan, passages, max_quote_words):
     return questions, problems
 
 
+def add_pooled_labels(questions, judgements, passages):
+    """Add the relevant passages found by judging every method's top results (step 5).
+
+    Done after the split, which depends only on the evidence written in step 3,
+    so new labels never move a question between dev and test.
+    """
+    problems = []
+    by_slot = {q["slot"]: q for q in questions}
+    for j in judgements:
+        if j["relevant"] != "1":
+            continue
+        q = by_slot[j["slot"]]
+        hits = [p["id"] for p in passages_with(j["quote"], passages) if p["doc_id"] == j["passage_id"].rsplit("-", 1)[0]]
+        if not hits:
+            problems.append(f"{j['slot']}: pooled quote not found: {j['quote'][:60]!r}")
+        new = set(hits) - set(q["relevant_passages"])
+        q["pooled_passages"] = sorted(set(q.get("pooled_passages", [])) | new)
+        q["relevant_passages"] = sorted(set(q["relevant_passages"]) | set(hits))
+        piece = q["evidence_pieces"][int(j["piece"])]
+        piece[:] = sorted(set(piece) | set(hits))
+    return problems
+
+
 def find_near_duplicates(questions, threshold=0.6):
     pairs = []
     words = [content_words(q["question"]) for q in questions]
@@ -214,12 +237,17 @@ def main():
     if cross:
         problems.append(f"near-duplicate questions across splits: {cross}")
 
+    pool_path = QA / "pool_judgements.csv"
+    if pool_path.exists():
+        with open(pool_path, encoding="utf-8") as f:
+            problems += add_pooled_labels(questions, list(csv.DictReader(f)), passages)
+
     if problems:
         print("\n".join(problems))
         raise SystemExit(f"{len(problems)} problem(s): nothing written")
 
     order = ["id", "split", "doc_id", "type", "language", "question", "answer", "evidence", "evidence_pieces",
-             "also_answered_by", "relevant_passages", "absent_terms", "near_miss", "slot"]
+             "also_answered_by", "relevant_passages", "pooled_passages", "absent_terms", "near_miss", "slot"]
     for name in ("dev", "test"):
         with open(QA / f"{name}.jsonl", "w", encoding="utf-8", newline="\n") as f:
             for q in questions:
@@ -258,6 +286,8 @@ def main():
         "largest_group": max(len(g) for g in groups),
         "relevant_passages_per_answerable_question": dict(sorted(Counter(
             len(q["relevant_passages"]) for q in questions if q["relevant_passages"]).items())),
+        "pooled_passages_added": {s: sum(len(q.get("pooled_passages", [])) for q in questions if q["split"] == s)
+                                  for s in ("dev", "test")},
         "near_duplicate_pairs_same_split": near,
         "english_question_word_overlap_with_evidence": {
             "mean": round(sum(overlaps) / len(overlaps), 3),

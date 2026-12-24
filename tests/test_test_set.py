@@ -55,8 +55,10 @@ def test_built_test_set_has_no_leakage():
     dev, test = load("dev"), load("test")
     ids = [q["id"] for q in dev + test]
     assert len(ids) == len(set(ids))
-    dev_passages = {p for q in dev for p in q["relevant_passages"]}
-    test_passages = {p for q in test for p in q["relevant_passages"]}
+    # The split is made on the evidence written in step 3, not on labels pooled later.
+    written = lambda q: set(q["relevant_passages"]) - set(q.get("pooled_passages", []))
+    dev_passages = {p for q in dev for p in written(q)}
+    test_passages = {p for q in test for p in written(q)}
     assert not dev_passages & test_passages
     questions = [b.normalize(q["question"]) for q in dev + test]
     assert len(questions) == len(set(questions))
@@ -77,3 +79,12 @@ def test_built_test_set_matches_the_plan():
         french = sum(q["language"] == "fr" for q in part) / len(part)
         assert 0.15 <= french <= 0.35
         assert any(q["type"] == "unanswerable" for q in part)
+
+
+def test_pooled_labels_extend_the_right_piece():
+    passages = [{"id": f"d1-{i}", "doc_id": "d1", "norm": n} for i, n in enumerate(["first fact", "second fact", "second fact again"])]
+    q = {"slot": "s1", "relevant_passages": ["d1-0", "d1-1"], "evidence_pieces": [["d1-0"], ["d1-1"]]}
+    judgements = [{"slot": "s1", "passage_id": "d1-2", "relevant": "1", "piece": "1", "quote": "second fact again"},
+                  {"slot": "s1", "passage_id": "d1-0", "relevant": "0", "piece": "", "quote": ""}]
+    assert b.add_pooled_labels([q], judgements, passages) == []
+    assert q["evidence_pieces"] == [["d1-0"], ["d1-1", "d1-2"]] and q["pooled_passages"] == ["d1-2"]

@@ -55,13 +55,20 @@
   "groups": 124,
   "largest_group": 2,
   "relevant_passages_per_answerable_question": {
-    "1": 71,
-    "2": 24,
-    "3": 5
+    "1": 59,
+    "2": 30,
+    "3": 5,
+    "4": 3,
+    "5": 2,
+    "10": 1
+  },
+  "pooled_passages_added": {
+    "dev": 32,
+    "test": 0
   },
   "near_duplicate_pairs_same_split": [],
   "english_question_word_overlap_with_evidence": {
-    "mean": 0.619,
+    "mean": 0.624,
     "min": 0.143,
     "max": 1.0,
     "n": 76

@@ -68,8 +68,7 @@ enough to impress recruiters for AI Engineer roles.
 | Step | Status |
 |---|---|
 | 1. Setup and documents | Done 2026-12-24: 10 PDFs downloaded and verified; public repo https://github.com/lara-taan/rag-project |
-| 2. Processing | Done 2026-12-24: 1,405 passages from 10 documents (commit 09f69bc). Third-party decisions are cautious defaults, waiting for the user |
-
+| 2. Processing | Done 2026-12-24: 1,405 passages from 10 documents (commit 09f69bc) |
 | 3. Test set | Next: explain and wait for approval |
 | 4. Baseline | Not started |
 | 5. Better retrieval | Not started |
@@ -131,8 +130,8 @@ Record each decision here with its reason.
   across a numbered section heading; short ends (under 40 new words) are merged
   into the previous passage. Settings in `config.yaml` (`processing`). Passage
   length is a parameter we may tune in step 5, on the development set only.
-- **Third-party content (`data/third_party.csv`), cautious defaults to confirm
-  with the user:** chapters that reprint papers under a publisher's copyright
+- **Third-party content (`data/third_party.csv`), cautious defaults confirmed
+  by the user on 2026-12-24:** chapters that reprint papers under a publisher's copyright
   are marked `hide_in_demo` (Saboor Yaraghi ch. 2-3 IEEE, Luitel ch. 4-5
   Springer, Ghadami ch. 4-5 Springer, Alkaldi ch. 6 licence unknown). Hadadi's
   papers are CC BY, so they are shown. 342 of 1,405 passages are hidden in the

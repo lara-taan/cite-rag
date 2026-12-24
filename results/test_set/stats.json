@@ -55,21 +55,22 @@
   "groups": 124,
   "largest_group": 2,
   "relevant_passages_per_answerable_question": {
-    "1": 59,
-    "2": 30,
-    "3": 5,
-    "4": 3,
-    "5": 2,
+    "1": 42,
+    "2": 37,
+    "3": 11,
+    "4": 5,
+    "5": 3,
+    "8": 1,
     "10": 1
   },
   "pooled_passages_added": {
     "dev": 32,
-    "test": 0
+    "test": 36
   },
   "near_duplicate_pairs_same_split": [],
   "english_question_word_overlap_with_evidence": {
-    "mean": 0.624,
-    "min": 0.143,
+    "mean": 0.648,
+    "min": 0.25,
     "max": 1.0,
     "n": 76
   },

@@ -226,14 +226,24 @@ def main():
                 if q["split"] == name:
                     f.write(json.dumps({k: q[k] for k in order if k in q}, ensure_ascii=False) + "\n")
 
+    # Review verdicts live in review_log.csv (one row per checked question, by slot),
+    # so rebuilding never erases them; review.csv shows them next to each question.
+    log_path = QA / "review_log.csv"
+    reviews = {}
+    if log_path.exists():
+        with open(log_path, encoding="utf-8") as f:
+            reviews = {row["slot"]: row for row in csv.DictReader(f)}
     with open(QA / "review.csv", "w", encoding="utf-8-sig", newline="") as f:
         writer = csv.writer(f)
         writer.writerow(["id", "split", "doc_id", "type", "language", "question", "answer",
-                         "evidence (page: quote)", "verdict (correct / wrong / unclear)", "comment"])
+                         "evidence (page: quote)", "reviewer", "verdict (correct / wrong / unclear)", "comment"])
         for q in sorted(questions, key=lambda q: (q["split"] != "test", q["id"])):
             evidence = " | ".join(f"p{e['page']}: {e['quote']}" for e in q["evidence"]) or f"none ({q['near_miss']})"
+            r = reviews.get(q["slot"], {})
+            comment = " -> ".join(x for x in (r.get("comment", ""), r.get("action", "")) if x)
             writer.writerow([q["id"], q["split"], q["doc_id"], q["type"], q["language"], q["question"],
-                             q["answer"] or "(not in the documents)", evidence, "", ""])
+                             q["answer"] or "(not in the documents)", evidence,
+                             r.get("reviewer", ""), r.get("verdict", ""), comment])
 
     english = [q for q in questions if q["language"] == "en" and q["evidence"]]
     overlaps = [overlap_with_evidence(q, " ".join(text_of[pid] for pid in q["relevant_passages"])) for q in english]
@@ -252,6 +262,9 @@ def main():
         "english_question_word_overlap_with_evidence": {
             "mean": round(sum(overlaps) / len(overlaps), 3),
             "min": round(min(overlaps), 3), "max": round(max(overlaps), 3), "n": len(overlaps)},
+        "review": {split: dict(Counter(reviews[q["slot"]]["verdict"] for q in questions
+                                       if q["split"] == split and q["slot"] in reviews))
+                   for split in ("dev", "test")},
         "seed": config["seed"],
         "settings": settings,
     }

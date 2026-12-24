@@ -56,16 +56,23 @@
   "largest_group": 2,
   "relevant_passages_per_answerable_question": {
     "1": 71,
-    "2": 23,
-    "3": 5,
-    "6": 1
+    "2": 24,
+    "3": 5
   },
   "near_duplicate_pairs_same_split": [],
   "english_question_word_overlap_with_evidence": {
-    "mean": 0.616,
+    "mean": 0.619,
     "min": 0.143,
     "max": 1.0,
     "n": 76
+  },
+  "review": {
+    "dev": {},
+    "test": {
+      "unclear": 2,
+      "correct": 65,
+      "wrong": 2
+    }
   },
   "seed": 42,
   "settings": {

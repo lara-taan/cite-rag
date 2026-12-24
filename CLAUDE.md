@@ -69,8 +69,8 @@ enough to impress recruiters for AI Engineer roles.
 |---|---|
 | 1. Setup and documents | Done 2026-12-24: 10 PDFs downloaded and verified; public repo https://github.com/lara-taan/rag-project |
 | 2. Processing | Done 2026-12-24: 1,405 passages from 10 documents (commit 09f69bc) |
-| 3. Test set | In review: 125 questions built and validated (dev 56, test 69); waiting for the user's check of `data/qa/review.csv` |
-| 4. Baseline | Not started |
+| 3. Test set | Done 2026-12-24: 125 questions (dev 56, test 69), all 69 test questions reviewed by the AI assistant at the user's request |
+| 4. Baseline | Next: explain and wait for approval |
 | 5. Better retrieval | Not started |
 | 6. Answers | Not started |
 | 7. Product | Not started |
@@ -145,7 +145,13 @@ Record each decision here with its reason.
     documents, and draws the language (25% French) within each type, so
     French questions are not the easy ones.
   - Questions were drafted by the AI assistant, paraphrased on purpose;
-    French questions have French reference answers. The user reviews them.
+    French questions have French reference answers.
+  - **Review (2026-12-24):** the user asked the AI assistant to do the review
+    instead of a human. All 69 test questions were checked against the text
+    around their quotes: 65 correct, 2 wrong, 2 unclear; all 4 fixed
+    (`data/qa/review_log.csv`). Development questions were not reviewed. This
+    is a self-review by the system that wrote the questions, not an
+    independent check: say so in the README.
   - Evidence is an exact quote (at most 25 words) with its page, not a passage
     id. A passage is relevant if it contains a quote, so the test set survives
     a change of passage length: rerun `src/build_test_set.py`. For two-passage
@@ -176,6 +182,8 @@ Record each decision here with its reason.
   passage that says the same thing in other words (abstract, conclusion) is
   not counted, except where added by hand (`also_answered_by`, one question).
   Unanswerable proofs check only the question's own document.
+  The review was done by the same AI that wrote the questions, so it can miss
+  its own blind spots.
 
 ## To verify
 

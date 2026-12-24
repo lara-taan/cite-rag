@@ -5,3 +5,7 @@ __pycache__/
 # Source documents: not redistributed unless their terms allow it.
 data/raw/*
 !data/raw/.gitkeep
+
+# Text derived from the documents: kept out of Git like the PDFs.
+data/interim/
+data/processed/

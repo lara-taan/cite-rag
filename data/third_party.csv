@@ -1,0 +1,10 @@
+doc_id,pages,part,finding,source,source_licence,source_date,decision,reason
+hadadi-2025,20-74,chapter 2,chapter published as a paper,https://doi.org/10.1007/s10664-024-10501-4,CC BY 4.0,2024-06,show,the paper is itself CC BY 4.0
+hadadi-2025,75-121,chapter 3,chapter published as a paper,https://doi.org/10.1145/3771283,CC BY 4.0,2026,show,the paper is itself CC BY 4.0
+saboor-yaraghi-2025,20-64,chapter 2,chapter published as a paper,https://doi.org/10.1109/TSE.2022.3184842,IEEE copyright,2023-04-01,hide_in_demo,publisher copyright; paper appeared before the thesis
+saboor-yaraghi-2025,65-121,chapter 3,chapter published as a paper,https://doi.org/10.1109/TSE.2025.3541166,IEEE copyright,2025-04,hide_in_demo,publisher copyright; paper appeared before the thesis
+luitel-2023,45-106,chapters 4-5 (approach and evaluation),conference paper based on the thesis research,https://doi.org/10.1007/978-3-031-29786-1_7,Springer copyright,2023-04-04,hide_in_demo,publisher copyright; paper appeared before the thesis; overlap with the thesis text not checked
+ghadami-2024,35-57,chapter 3,chapter submitted as a paper,https://doi.org/10.21203/rs.3.rs-5349770/v1,CC BY 4.0 (preprint),2024,show,only a CC BY preprint was found
+ghadami-2024,58-74,chapter 4,chapter published as a paper,https://doi.org/10.1007/s10115-024-02204-5,Springer copyright,2024-09-06,hide_in_demo,publisher copyright; paper appeared a week before the thesis
+ghadami-2024,75-93,chapter 5,chapter published as a paper,https://doi.org/10.1007/s11257-024-09418-w,Springer copyright,2024-10-23,hide_in_demo,paper appeared after the thesis but copyright was probably transferred at acceptance; uncertain
+alkaldi-2022,77-94,chapter 6,part of the chapter published as a paper,AAAI 2021 Spring Symposium (Alkaldi and Inkpen 2021),unknown,2021-03,hide_in_demo,licence of the paper not found

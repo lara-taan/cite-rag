@@ -6,3 +6,14 @@ documents:
   raw_dir: data/raw
   delay_seconds: 1      # pause between requests, to be polite to the server
   timeout_seconds: 30
+
+processing:
+  pages_dir: data/interim/pages
+  passages_file: data/processed/passages.jsonl
+  results_dir: results/processing
+  header_edge_lines: 3          # lines at the top and bottom of a page checked for headers
+  header_min_fraction: 0.3      # a line repeated on 30% of pages is a header or footer
+  min_reference_share: 0.3      # share of citation-like lines that marks a bibliography page
+  target_words: 250             # passage length
+  overlap_words: 50             # words repeated from the previous passage
+  min_words: 40                 # shorter passages are merged into the previous one

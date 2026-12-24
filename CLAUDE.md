@@ -58,13 +58,15 @@ enough to impress recruiters for AI Engineer roles.
   Never commit the documents to GitHub.
 - Analyze failures, not just scores.
 - Update this file after each step.
+- No Claude or Anthropic attribution in commits or pull requests: no
+  Co-Authored-By lines and no "Generated with" lines, ever.
 
 ## Progress
 
 | Step | Status |
 |---|---|
-| 1. Setup and documents | Nearly done: 10 PDFs downloaded 2026-12-24, checksums and page counts verified. Left: GitHub repo link and noreply email from the user, then push |
-| 2. Processing | Not started |
+| 1. Setup and documents | Done 2026-12-24: 10 PDFs downloaded and verified; public repo https://github.com/lara-taan/rag-project |
+| 2. Processing | Next: explain and wait for approval |
 | 3. Test set | Not started |
 | 4. Baseline | Not started |
 | 5. Better retrieval | Not started |
@@ -106,6 +108,8 @@ Record each decision here with its reason.
   chemistry) or NonCommercial. The Umple User Manual (software engineering,
   CC BY-SA 4.0, 28.5 MB) is a possible extra.
 - **Seed 42**, stored with the other settings in `config.yaml`.
+- **Git identity:** commits use the GitHub noreply email (set in this repo's
+  Git config only), so the personal email never appears in public history.
 
 ## To verify
 

@@ -1,0 +1,156 @@
+{
+  "split": "dev",
+  "config": {
+    "model": "qwen3-4b",
+    "passages": 3,
+    "min_score": -2.2,
+    "server": "tools/llama.cpp/llama-server.exe",
+    "context": 4096,
+    "threads": 2,
+    "reading_threads": 4,
+    "port": 8091,
+    "max_tokens": 160,
+    "models": {
+      "qwen3-1.7b": {
+        "repo": "Qwen/Qwen3-1.7B-GGUF",
+        "file": "Qwen3-1.7B-Q8_0.gguf",
+        "revision": "90862c4b9d2787eaed51d12237eafdfe7c5f6077"
+      },
+      "qwen3-4b": {
+        "repo": "Qwen/Qwen3-4B-GGUF",
+        "file": "Qwen3-4B-Q4_K_M.gguf",
+        "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b"
+      }
+    }
+  },
+  "retrieval_median_seconds": 6.875,
+  "qwen3-1.7b, 3 passages": {
+    "all": {
+      "answerable": 45,
+      "correct": 31,
+      "partly": 9,
+      "wrong": 5,
+      "refused": 0,
+      "unanswerable": 11,
+      "rightly_refused": 8
+    },
+    "en": {
+      "answerable": 34,
+      "correct": 25,
+      "partly": 6,
+      "wrong": 3,
+      "refused": 0,
+      "unanswerable": 9,
+      "rightly_refused": 7
+    },
+    "fr": {
+      "answerable": 11,
+      "correct": 6,
+      "partly": 3,
+      "wrong": 2,
+      "refused": 0,
+      "unanswerable": 2,
+      "rightly_refused": 1
+    },
+    "generation_seconds": {
+      "median": 53.3,
+      "max": 92.0
+    },
+    "sentences": {
+      "all": {
+        "n": 71,
+        "supported": 52
+      },
+      "en": {
+        "n": 55,
+        "supported": 43
+      },
+      "fr": {
+        "n": 16,
+        "supported": 9
+      },
+      "without_citation": 23
+    }
+  },
+  "qwen3-4b, 2 passages": {
+    "all": {
+      "answerable": 45,
+      "correct": 33,
+      "partly": 5,
+      "wrong": 5,
+      "refused": 2,
+      "unanswerable": 11,
+      "rightly_refused": 11
+    },
+    "en": {
+      "answerable": 34,
+      "correct": 27,
+      "partly": 4,
+      "wrong": 2,
+      "refused": 1,
+      "unanswerable": 9,
+      "rightly_refused": 9
+    },
+    "fr": {
+      "answerable": 11,
+      "correct": 6,
+      "partly": 1,
+      "wrong": 3,
+      "refused": 1,
+      "unanswerable": 2,
+      "rightly_refused": 2
+    },
+    "generation_seconds": {
+      "median": 50.05,
+      "max": 111.0
+    }
+  },
+  "qwen3-4b, 3 passages": {
+    "all": {
+      "answerable": 45,
+      "correct": 33,
+      "partly": 7,
+      "wrong": 3,
+      "refused": 2,
+      "unanswerable": 11,
+      "rightly_refused": 11
+    },
+    "en": {
+      "answerable": 34,
+      "correct": 26,
+      "partly": 5,
+      "wrong": 2,
+      "refused": 1,
+      "unanswerable": 9,
+      "rightly_refused": 9
+    },
+    "fr": {
+      "answerable": 11,
+      "correct": 7,
+      "partly": 2,
+      "wrong": 1,
+      "refused": 1,
+      "unanswerable": 2,
+      "rightly_refused": 2
+    },
+    "generation_seconds": {
+      "median": 77.8,
+      "max": 149.0
+    },
+    "sentences": {
+      "all": {
+        "n": 69,
+        "supported": 58
+      },
+      "en": {
+        "n": 52,
+        "supported": 47
+      },
+      "fr": {
+        "n": 17,
+        "supported": 11
+      },
+      "without_citation": 5
+    }
+  }
+}

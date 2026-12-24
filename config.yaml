@@ -49,3 +49,24 @@ retrieval:
     rrf_k: [10, 60]
     rerank_depth: [10, 20, 30]
   final: {embedding: e5-base, rrf_k: 10, rerank_depth: 20}   # chosen on the development set
+
+answers:
+  model: qwen3-4b            # chosen on dev (step 6)
+  passages: 3
+  min_score: -2.2            # best re-ranker score below this: say "I don't know" without generating
+  server: tools/llama.cpp/llama-server.exe   # llama.cpp build b13692, official Windows release
+  context: 4096
+  threads: 2                    # writing uses the 2 real cores
+  reading_threads: 4            # reading the passages was about 18% faster with 4 threads
+  port: 8091
+  max_tokens: 160
+  models:
+    qwen3-1.7b: {repo: Qwen/Qwen3-1.7B-GGUF, file: Qwen3-1.7B-Q8_0.gguf, revision: 90862c4b9d2787eaed51d12237eafdfe7c5f6077}
+    qwen3-4b: {repo: Qwen/Qwen3-4B-GGUF, file: Qwen3-4B-Q4_K_M.gguf, revision: bc640142c66e1fdd12af0bd68f40445458f3869b}
+
+faithfulness:
+  model: MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7
+  revision: b5113eb38ab63efdd7f280f8c144ea8b13f978ce
+  window_sentences: 3           # also compare each sentence with short runs of the passage
+  threshold: 0.7               # entailment score below this: flagged (best F1 on dev)
+  check_numbers: true          # also flag a number that no cited passage contains

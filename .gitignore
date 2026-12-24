@@ -9,3 +9,6 @@ data/raw/*
 # Text derived from the documents: kept out of Git like the PDFs.
 data/interim/
 data/processed/
+
+# Local programs (llama.cpp), downloaded, never committed
+tools/

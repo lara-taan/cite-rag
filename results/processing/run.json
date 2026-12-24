@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-24T13:57:25+00:00",
+  "git_commit": "09f69bc",
+  "settings": {
+    "pages_dir": "data/interim/pages",
+    "passages_file": "data/processed/passages.jsonl",
+    "results_dir": "results/processing",
+    "header_edge_lines": 3,
+    "header_min_fraction": 0.3,
+    "min_reference_share": 0.3,
+    "target_words": 250,
+    "overlap_words": 50,
+    "min_words": 40
+  },
+  "seed": 42,
+  "python": "3.11.4",
+  "libraries": {
+    "pdfminer.six": "20260107",
+    "pypdf": "7.4.2",
+    "PyYAML": "6.0.5"
+  },
+  "total_passages": 1405
+}

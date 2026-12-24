@@ -68,8 +68,9 @@ enough to impress recruiters for AI Engineer roles.
 | Step | Status |
 |---|---|
 | 1. Setup and documents | Done 2026-12-24: 10 PDFs downloaded and verified; public repo https://github.com/lara-taan/rag-project |
-| 2. Processing | Next: explain and wait for approval |
-| 3. Test set | Not started |
+| 2. Processing | Done 2026-12-24: 1,405 passages from 10 documents (commit 09f69bc). Third-party decisions are cautious defaults, waiting for the user |
+
+| 3. Test set | Next: explain and wait for approval |
 | 4. Baseline | Not started |
 | 5. Better retrieval | Not started |
 | 6. Answers | Not started |
@@ -113,9 +114,40 @@ Record each decision here with its reason.
 - **Git identity:** commits use the GitHub noreply email (set in this repo's
   Git config only), so the personal email never appears in public history.
 
+- **Extraction: pdfminer.six, with pypdf for rotated pages.** pypdf glued words
+  together on 4 of 10 PDFs (about 1 token in 1,000, each swallowing several
+  words); pdfminer.six fixed all of them except real code identifiers. On rotated
+  tables pdfminer reads one letter at a time, so pages where at least 90% of
+  tokens are single characters use pypdf (10 pages). Figure text is not
+  extracted, on purpose.
+- **What is removed:** headers and footers (lines repeated near the edge of 30%
+  of pages), page numbers, contents/list/abbreviation pages, reference lists
+  (including Kulik's inline bibliographies), appendices, and lines where fewer
+  than half of the tokens are words (table rows). The title page, abstract and
+  acknowledgements are kept. 75% of the extracted words are kept overall.
+- **Appendices are removed** for the benchmark corpus: they are mostly code,
+  tables and examples. Kulik loses its legal definitions appendix (57% kept).
+- **Passages:** about 250 words, 50 words of overlap, whole sentences, never
+  across a numbered section heading; short ends (under 40 new words) are merged
+  into the previous passage. Settings in `config.yaml` (`processing`). Passage
+  length is a parameter we may tune in step 5, on the development set only.
+- **Third-party content (`data/third_party.csv`), cautious defaults to confirm
+  with the user:** chapters that reprint papers under a publisher's copyright
+  are marked `hide_in_demo` (Saboor Yaraghi ch. 2-3 IEEE, Luitel ch. 4-5
+  Springer, Ghadami ch. 4-5 Springer, Alkaldi ch. 6 licence unknown). Hadadi's
+  papers are CC BY, so they are shown. 342 of 1,405 passages are hidden in the
+  demo; all are kept in the local benchmark.
+- **Test-set implication:** questions should come mostly from passages with
+  `show_in_demo: true`, so the public demo can show the cited passage.
+
+## Known failures
+
+- Step 2 (see `results/processing/inspection.md`): footnotes, figure captions
+  and table labels stay inline as noise; one reading-order glitch near an
+  indented quotation; broken URLs; Kulik has no section labels and one
+  passage that is only references.
+
 ## To verify
 
 - Each item's PDF shows the same licence as its repository record.
 - `pypdf` reads all 10 PDFs; text quality is not yet checked beyond the first pages.
-- Which theses reprint published papers or third-party figures (step 2).
-- Text extraction quality for each PDF (step 2).

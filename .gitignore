@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Source documents: not redistributed unless their terms allow it.
+data/raw/*
+!data/raw/.gitkeep

@@ -1,0 +1,8 @@
+# Shared settings. Every experiment records the config it used.
+seed: 42
+
+documents:
+  manifest: data/documents.csv
+  raw_dir: data/raw
+  delay_seconds: 1      # pause between requests, to be polite to the server
+  timeout_seconds: 30

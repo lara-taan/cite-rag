@@ -234,9 +234,10 @@ Record each decision here with its reason.
   instead of 78 s. On 12 random dev questions, 8 answers were identical to step
   6 and 4 differed slightly; median 68 s against 78 s.
 - **Demo video instead of an online demo (user's choice, 2026-12-25):**
-  `demo/citerag-demo.mp4`, 1 min 48 s, published in the repo (step 8). Recorded
-  from the real app with automated clicks; waits are sped up and the real time
-  is shown on screen.
+  `demo/citerag-demo.mp4`, 1 min 38 s, published in the repo (step 8). Recorded
+  from the real app with automated clicks; waits are sped up. Captions, title and
+  end cards removed at the user's request (2026-12-25); the app's own line of
+  measured seconds stays visible under each answer.
 - **Name: CiteRAG** (user's choice, 2026-12-25); the GitHub repo is `cite-rag`.
   The local folder is still `rag-project`.
 

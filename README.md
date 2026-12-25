@@ -8,9 +8,11 @@ marks sentences its sources may not support. It runs on a laptop CPU with free,
 open models. Try it on 10 open-licensed AI theses and reports, or upload your
 own PDF.
 
-[![A French question, its cited answer, and a sentence marked "à vérifier"](demo/poster.png)](demo/citerag-demo.mp4)
+![The app answers an English question and opens the cited passage, then answers a French question and marks one sentence "à vérifier"](demo/citerag-demo.gif)
 
-**[Watch the demo](demo/citerag-demo.mp4)** (1 min 48 s, silent, captioned; waits are sped up and the real times shown).
+Waits are sped up, with the real times shown.
+**[Download the full demo](https://github.com/lara-taan/cite-rag/raw/main/demo/citerag-demo.mp4)**
+(MP4, 1 min 48 s, 3.3 MB, silent) to also see an "I don't know" and an uploaded document.
 
 ## Results
 
@@ -131,7 +133,7 @@ Run the tests with `.\.venv\Scripts\python.exe -m pytest`. On another system, se
 ## Documents and licences
 
 The code is under the [MIT licence](LICENSE). The [test set](data/qa/SOURCES.md) and the
-demo video and image contain extracts from the documents and are shared under
+demo recordings contain extracts from the documents and are shared under
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 The PDFs are not in this repository. In the app and video, passages are text extracted

@@ -241,7 +241,7 @@ Record each decision here with its reason.
   The local folder is still `rag-project`.
 
 - **Licences of this repo (step 8):** MIT for the code (user's choice); the test
-  set, demo video and image are CC BY-SA 4.0, because they contain extracts
+  set and demo recordings are CC BY-SA 4.0, because they contain extracts
   from Saboor Yaraghi.
 - **README numbers are tested** (`tests/test_readme.py`): the scores must equal
   those in `results/`. Change the results first, never the README alone.

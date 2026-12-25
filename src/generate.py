@@ -5,6 +5,8 @@ the question and a few numbered passages, and must cite them as [1], [2]...
 Code then checks what can be checked without a model: do the cited numbers
 exist, does every sentence have a citation, did the model refuse?
 """
+import json
+import os
 import re
 import subprocess
 import time
@@ -87,8 +89,9 @@ class LanguageModel:
         self.options = {"temperature": 0, "seed": seed, "max_tokens": max_tokens,
                         "chat_template_kwargs": {"enable_thinking": False}}
         self.process = subprocess.Popen(
-            [str(ROOT / server), "-m", str(model_path), "-c", str(context), "-t", str(threads),
+            [os.environ.get("LLAMA_SERVER") or str(ROOT / server), "-m", str(model_path), "-c", str(context), "-t", str(threads),
              "-tb", str(reading_threads), "-np", "1",
+             "--cache-ram", "0",  # by default it keeps old prompts, up to 8 GB of memory
              "--host", "127.0.0.1", "--port", str(port)],
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         for _ in range(180):
@@ -109,6 +112,19 @@ class LanguageModel:
         reply.raise_for_status()
         reply = reply.json()
         return reply["choices"][0]["message"]["content"].strip(), reply.get("timings", {})
+
+    def stream(self, messages):
+        """The same request, but yields the text piece by piece while it is written."""
+        body = {"messages": messages, **self.options, "stream": True}
+        # Leaving this block closes the connection, which also stops the writing.
+        with requests.post(self.url + "/v1/chat/completions", json=body, timeout=600, stream=True) as reply:
+            reply.raise_for_status()
+            for line in reply.iter_lines():  # each line is "data: {json}", then "data: [DONE]"
+                if line.startswith(b"data: {"):
+                    choices = json.loads(line[6:])["choices"]
+                    piece = choices[0]["delta"].get("content") if choices else None
+                    if piece:
+                        yield piece
 
     def close(self):
         self.process.terminate()

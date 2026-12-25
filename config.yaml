@@ -70,3 +70,13 @@ faithfulness:
   window_sentences: 3           # also compare each sentence with short runs of the passage
   threshold: 0.7               # entailment score below this: flagged (best F1 on dev)
   check_numbers: true          # also flag a number that no cited passage contains
+
+app:
+  time_log: logs/times.jsonl    # seconds per stage; never the questions or the documents
+  max_waiting: 3                # questions waiting for their turn before we say "try later"
+  max_megabytes: 10
+  max_pages: 60
+  max_passages: 300
+  read_timeout_seconds: 180
+  max_documents: 20             # uploads kept in memory at the same time
+  forget_after_minutes: 30      # without a question

@@ -14,10 +14,10 @@ ROOT = Path(__file__).resolve().parent.parent
 class EmbeddingSearch:
     """One vector per passage; the best passages are the closest to the question's vector."""
 
-    def __init__(self, passages, model, revision, cache_dir):
+    def __init__(self, passages, model, revision, cache_dir, loaded_model=None):
         from sentence_transformers import SentenceTransformer
         self.ids = [p["id"] for p in passages]
-        self.model = SentenceTransformer(model, revision=revision, device="cpu")
+        self.model = loaded_model or SentenceTransformer(model, revision=revision, device="cpu")
         # E5 models were trained with these prefixes, so they must be added.
         texts = ["passage: " + p["text"] for p in passages]
         # The file name depends on the model and every text: a change means a new index.

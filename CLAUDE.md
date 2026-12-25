@@ -72,8 +72,8 @@ enough to impress recruiters for AI Engineer roles.
 | 3. Test set | Done 2026-12-24: 125 questions (dev 56, test 69), all 69 test questions reviewed by the AI assistant at the user's request |
 | 4. Baseline | Done 2026-12-24: BM25 on dev, Recall@10 0.837, MRR 0.569 (English 0.946 / 0.667, French 0.500 / 0.268) |
 | 5. Better retrieval | Done 2026-12-24: hybrid + re-ranker, on test Recall@10 0.936, MRR 0.841 (BM25: 0.773, 0.521) |
-| 6. Answers | Next: explain and wait for approval |
-| 7. Product | Not started |
+| 6. Answers | Done 2026-12-25: Qwen3-4B, on test 39 of 55 correct, 11 partly, 5 wrong; 13 of 14 unanswerable refused; checker recall 13/20, precision 13/27 |
+| 7. Product | Next: explain and wait for approval |
 | 8. CV packaging | Not started |
 | 9. Optional fine-tuning | Not started |
 
@@ -195,7 +195,32 @@ Record each decision here with its reason.
   Recall@5 the hybrid is almost as good (0.864 vs 0.882) in 0.08 s, so it is the
   fast fallback. Decide with the generator's speed in step 6.
 
+- **Answer model (step 6): Qwen3-4B (Q4_K_M) with 3 passages**, run locally by
+  llama.cpp b13692 (`tools/`, not in Git), temperature 0, thinking off. On dev it
+  refused 11 of 11 unanswerable questions against 8 for Qwen3-1.7B, with similar
+  quality (33 vs 31 of 45 correct, graded blind). With 2 passages: same number
+  correct, 5 wrong instead of 3, median 50 s instead of 78 s: the faster option.
+- **"I don't know":** the model replies NOT_FOUND, or the best re-ranker score is
+  below -2.2 (chosen on dev). The gate never fired on test.
+- **Faithfulness checker:** multilingual entailment model (mDeBERTa), best score
+  over the cited passages and 3-sentence windows; flagged below 0.7 or if a number
+  is not in the cited passages. Present a flag as "check this sentence", never as
+  "this is false".
+- **The test set was used once for step 6 (2026-12-25)**, after the settings were
+  committed (1a2998a). The run was interrupted after 9 answers and resumed without
+  regenerating them. Do not tune answers or the checker on it now.
+- **Labels:** grades and sentence labels come from the AI assistant, saved before
+  the checker ran; test grading was not blind. Say so in the README.
+- **Speed per question on this CPU:** search 6.8 s, answer 70.5 s (medians, test),
+  checker 9.65 s per sentence. To solve in step 7.
+
 ## Known failures
+
+- Step 6 (see `results/answers/failures.md`): all 5 wrong test answers had no
+  evidence in the 3 passages; the model answers from a close passage instead of
+  refusing. 20 of 96 sentences are not supported by the passage they cite, at
+  least 8 only because the wrong passage is cited. The checker's accuracy (0.781)
+  is no better than never raising an alarm (0.792).
 
 - Step 5 (see `results/retrieval/failures.md` and `comparison.md`): the final
   method misses details (a figure, a chapter number, a setting) when general

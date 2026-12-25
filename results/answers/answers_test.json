@@ -1,0 +1,75 @@
+{
+  "split": "test",
+  "config": {
+    "model": "qwen3-4b",
+    "passages": 3,
+    "min_score": -2.2,
+    "server": "tools/llama.cpp/llama-server.exe",
+    "context": 4096,
+    "threads": 2,
+    "reading_threads": 4,
+    "port": 8091,
+    "max_tokens": 160,
+    "models": {
+      "qwen3-1.7b": {
+        "repo": "Qwen/Qwen3-1.7B-GGUF",
+        "file": "Qwen3-1.7B-Q8_0.gguf",
+        "revision": "90862c4b9d2787eaed51d12237eafdfe7c5f6077"
+      },
+      "qwen3-4b": {
+        "repo": "Qwen/Qwen3-4B-GGUF",
+        "file": "Qwen3-4B-Q4_K_M.gguf",
+        "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b"
+      }
+    }
+  },
+  "retrieval_median_seconds": 6.8,
+  "qwen3-4b, 3 passages": {
+    "all": {
+      "answerable": 55,
+      "correct": 39,
+      "partly": 11,
+      "wrong": 5,
+      "refused": 0,
+      "unanswerable": 14,
+      "rightly_refused": 13
+    },
+    "en": {
+      "answerable": 42,
+      "correct": 29,
+      "partly": 8,
+      "wrong": 5,
+      "refused": 0,
+      "unanswerable": 10,
+      "rightly_refused": 10
+    },
+    "fr": {
+      "answerable": 13,
+      "correct": 10,
+      "partly": 3,
+      "wrong": 0,
+      "refused": 0,
+      "unanswerable": 4,
+      "rightly_refused": 3
+    },
+    "generation_seconds": {
+      "median": 70.5,
+      "max": 134.5
+    },
+    "sentences": {
+      "all": {
+        "n": 96,
+        "supported": 76
+      },
+      "en": {
+        "n": 68,
+        "supported": 54
+      },
+      "fr": {
+        "n": 28,
+        "supported": 22
+      },
+      "without_citation": 9
+    }
+  }
+}

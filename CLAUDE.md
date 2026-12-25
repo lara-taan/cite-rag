@@ -39,7 +39,8 @@ enough to impress recruiters for AI Engineer roles.
 6. **Answers**: generation with citations and "I don't know", plus the
    faithfulness checker, with a measure of how often the checker is right.
 7. **Product**: Gradio interface with user uploads, response-time logging,
-   tests, and possibly a live demo. (Docker dropped by the user, 2026-12-25.)
+   tests, and a recorded demo video. (Docker and the live demo dropped by the
+   user, 2026-12-25.)
 8. **CV packaging**: README with architecture, results and known failures, and
    CV bullet points.
 9. **Optional**: fine-tune the embedding model or re-ranker (free Google Colab).
@@ -67,13 +68,13 @@ enough to impress recruiters for AI Engineer roles.
 
 | Step | Status |
 |---|---|
-| 1. Setup and documents | Done 2026-12-24: 10 PDFs downloaded and verified; public repo https://github.com/lara-taan/rag-project |
+| 1. Setup and documents | Done 2026-12-24: 10 PDFs downloaded and verified; public repo https://github.com/lara-taan/cite-rag |
 | 2. Processing | Done 2026-12-24: 1,405 passages from 10 documents (commit 09f69bc) |
 | 3. Test set | Done 2026-12-24: 125 questions (dev 56, test 69), all 69 test questions reviewed by the AI assistant at the user's request |
 | 4. Baseline | Done 2026-12-24: BM25 on dev, Recall@10 0.837, MRR 0.569 (English 0.946 / 0.667, French 0.500 / 0.268) |
 | 5. Better retrieval | Done 2026-12-24: hybrid + re-ranker, on test Recall@10 0.936, MRR 0.841 (BM25: 0.773, 0.521) |
 | 6. Answers | Done 2026-12-25: Qwen3-4B, on test 39 of 55 correct, 11 partly, 5 wrong; 13 of 14 unanswerable refused; checker recall 13/20, precision 13/27 |
-| 7. Product | Gradio interface works locally (2026-12-25). Left: the user's decision on putting it online |
+| 7. Product | Done 2026-12-25: Gradio interface, uploads, time log, tests, and a recorded demo video instead of an online demo |
 | 8. CV packaging | Not started |
 | 9. Optional fine-tuning | Not started |
 
@@ -231,9 +232,12 @@ Record each decision here with its reason.
   tokens at a time so that it can stop between batches: free again after 6 s
   instead of 78 s. On 12 random dev questions, 8 answers were identical to step
   6 and 4 differed slightly; median 68 s against 78 s.
-- **Online:** Hugging Face now needs a paid plan for Docker and CPU Spaces;
-  ZeroGPU is free but Gradio only, and would need the model code adapted to a
-  GPU. Publishing needs the user's explicit approval.
+- **Demo video instead of an online demo (user's choice, 2026-12-25):**
+  `demo/citerag-demo.mp4`, 1 min 48 s, not in Git and not published yet. Recorded
+  from the real app with automated clicks; waits are sped up and the real time
+  is shown on screen.
+- **Name: CiteRAG** (user's choice, 2026-12-25); the GitHub repo is `cite-rag`.
+  The local folder is still `rag-project`.
 
 ## Known failures
 

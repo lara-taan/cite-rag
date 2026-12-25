@@ -1,6 +1,8 @@
 """Every score in the README must be the one in the results files, and every link must lead somewhere."""
+import csv
 import json
 import re
+import sys
 
 from generate import ROOT
 
@@ -34,6 +36,54 @@ def test_answer_and_checker_scores_match_the_results():
         assert text in README, text
 
 
+def test_checker_table_matches_the_results():
+    c = load("answers/faithfulness_test.json")["chosen"]["all"]
+    caught, false_alarms = c["right_alarms"], c["alarms"] - c["right_alarms"]
+    supported = c["n"] - c["unsupported"]
+    for text in [f"| **Unsupported ({c['unsupported']})** | {caught} caught | {c['unsupported'] - caught} missed |",
+                 f"| **Supported ({supported})** | {false_alarms} false alarms | {supported - false_alarms} passed |",
+                 f"| {c['precision']:.3f} ({caught} of {c['alarms']}) | {c['recall']:.3f} ({caught} of {c['unsupported']}) "
+                 f"| {c['f1']:.3f} | {c['accuracy']:.3f} |"]:
+        assert text in README, text
+
+
+def test_development_and_test_columns_match_the_results():
+    cells = {name: [] for name in ["Retrieval MRR, against BM25", "Fully correct answers", "Unanswerable questions refused",
+                                   "Checker precision", "Checker recall"]}
+    for split in ("dev", "test"):
+        r = load(f"retrieval/comparison_{split}.json")["methods"]
+        a = load(f"answers/answers_{split}.json")["qwen3-4b, 3 passages"]["all"]
+        c = load(f"answers/faithfulness_{split}.json")["chosen"]["all"]
+        for name, value in zip(cells, [f"{r['hybrid+rerank']['all']['mrr']:.3f}, against {r['bm25']['all']['mrr']:.3f}",
+                                       f"{a['correct']} of {a['answerable']}", f"{a['rightly_refused']} of {a['unanswerable']}",
+                                       f"{c['right_alarms']} of {c['alarms']}", f"{c['right_alarms']} of {c['unsupported']}"]):
+            cells[name].append(value)
+    for name, (dev, test) in cells.items():
+        assert f"| {name} | {dev} | {test} |" in README, name
+
+
+def test_charts_are_up_to_date():
+    sys.path.insert(0, str(ROOT / "docs"))
+    from make_chart import charts
+    for theme, svg in charts().items():
+        assert (ROOT / f"docs/images/retrieval-{theme}.svg").read_text(encoding="utf-8") == svg
+
+
+def test_every_document_is_credited():
+    credits = (ROOT / "docs/DOCUMENTS.md").read_text(encoding="utf-8")
+    for d in csv.DictReader(open(ROOT / "data/documents.csv", encoding="utf-8")):
+        assert d["title"] in credits and d["item_url"] in credits and d["licence_url"] in credits, d["doc_id"]
+
+
 def test_local_links_exist():
-    for link in re.findall(r"\]\(([^)#]+)\)", README):
-        assert link.startswith("https://") or (ROOT / link).exists(), link
+    for page in ["README.md", "docs/DOCUMENTS.md"]:
+        text = (ROOT / page).read_text(encoding="utf-8")
+        links = re.findall(r"\]\(([^)#]+)\)", text) + re.findall(r'(?:src|srcset)="([^"]+)"', text)
+        for link in links:
+            assert link.startswith("https://") or ((ROOT / page).parent / link).exists(), f"{page}: {link}"
+
+
+def test_section_links_exist():
+    titles = re.findall(r"^#+ (.+)$", README, re.MULTILINE)
+    slugs = {re.sub(r"[^\w\- ]", "", title.lower()).replace(" ", "-") for title in titles}
+    assert set(re.findall(r"\]\(#([^)]+)\)", README)) <= slugs

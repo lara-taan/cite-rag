@@ -90,7 +90,7 @@ Record each decision here with its reason.
   public demo. Licences were read from each item's `dc.rights.uri` record.
 - **Licence conditions we follow:**
   - Attribution: every displayed passage shows title, author, link to the item
-    and licence, and the README lists all sources.
+    and licence, and `docs/DOCUMENTS.md` (linked from the README) lists all sources.
   - Indicate changes: we say passages are extracted text, possibly re-split.
   - ShareAlike (saboor-yaraghi-2025): content adapted from it is shared under
     CC BY-SA 4.0.
@@ -245,6 +245,10 @@ Record each decision here with its reason.
   from Saboor Yaraghi.
 - **README numbers are tested** (`tests/test_readme.py`): the scores must equal
   those in `results/`. Change the results first, never the README alone.
+- **README redesign (2026-12-25, user's request):** English subtitle only, vertical
+  diagram, chart drawn from the results by `docs/make_chart.py`, screenshots cut from
+  the demo recording (`docs/images/`), credits moved to `docs/DOCUMENTS.md`. The user
+  does not want the "waits are sped up / download the full demo" lines.
 - **Setup tested in a fresh copy (2026-12-25):** packages, llama.cpp, documents,
   identical passages, tests, and one answered question. The models came from the
   local cache, so their 5 GB download was not retested. First indexing: about

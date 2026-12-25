@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" role="img" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">
+<title>Retrieval on the held-out test set</title>
+<text x="0" y="18" font-size="15" font-weight="600" fill="#efefef">Retrieval on the held-out test set</text>
+<text x="0" y="38" font-size="12" fill="#9c9c9c">55 answerable questions, 1,405 passages. Higher is better.</text>
+<text x="210" y="70" font-size="13" font-weight="600" fill="#efefef">MRR</text>
+<path d="M210 80V236" stroke="#33383f"/><text x="210" y="254" font-size="11" text-anchor="middle" fill="#9c9c9c">0</text>
+<path d="M310.0 80V236" stroke="#33383f"/><text x="310.0" y="254" font-size="11" text-anchor="middle" fill="#9c9c9c">0.5</text>
+<path d="M410 80V236" stroke="#33383f"/><text x="410" y="254" font-size="11" text-anchor="middle" fill="#9c9c9c">1</text>
+<path d="M210 90h100.2a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-100.2z" fill="#5f666f"/><text x="320.2" y="104" font-size="12" font-weight="600" fill="#efefef">0.521</text>
+<path d="M210 128h127.8a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-127.8z" fill="#5f666f"/><text x="347.8" y="142" font-size="12" font-weight="600" fill="#efefef">0.659</text>
+<path d="M210 166h129.8a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-129.8z" fill="#5f666f"/><text x="349.8" y="180" font-size="12" font-weight="600" fill="#efefef">0.669</text>
+<path d="M210 204h164.2a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-164.2z" fill="#338ced"/><text x="384.2" y="218" font-size="12" font-weight="600" fill="#efefef">0.841</text>
+<text x="510" y="70" font-size="13" font-weight="600" fill="#efefef">Recall@10</text>
+<path d="M510 80V236" stroke="#33383f"/><text x="510" y="254" font-size="11" text-anchor="middle" fill="#9c9c9c">0</text>
+<path d="M610.0 80V236" stroke="#33383f"/><text x="610.0" y="254" font-size="11" text-anchor="middle" fill="#9c9c9c">0.5</text>
+<path d="M710 80V236" stroke="#33383f"/><text x="710" y="254" font-size="11" text-anchor="middle" fill="#9c9c9c">1</text>
+<path d="M510 90h150.6a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-150.6z" fill="#5f666f"/><text x="670.6" y="104" font-size="12" font-weight="600" fill="#efefef">0.773</text>
+<path d="M510 128h176.0a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-176.0z" fill="#5f666f"/><text x="696.0" y="142" font-size="12" font-weight="600" fill="#efefef">0.900</text>
+<path d="M510 166h179.6a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-179.6z" fill="#5f666f"/><text x="699.6" y="180" font-size="12" font-weight="600" fill="#efefef">0.918</text>
+<path d="M510 204h183.2a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-183.2z" fill="#338ced"/><text x="703.2" y="218" font-size="12" font-weight="600" fill="#efefef">0.936</text>
+<text x="196" y="104" font-size="12.5" font-weight="400" text-anchor="end" fill="#efefef">BM25 (baseline)</text>
+<text x="196" y="142" font-size="12.5" font-weight="400" text-anchor="end" fill="#efefef">Embeddings (e5-base)</text>
+<text x="196" y="180" font-size="12.5" font-weight="400" text-anchor="end" fill="#efefef">Hybrid</text>
+<text x="196" y="218" font-size="12.5" font-weight="600" text-anchor="end" fill="#efefef">Hybrid + re-ranker (used)</text>
+</svg>

@@ -81,18 +81,7 @@ flowchart TB
     G -->|"cited sentences"| C["<b>VERIFICATION</b><br/>Entailment and number checks"]
     C --> A(["Answer with citations,<br/>doubtful sentences marked"])
 
-    classDef io fill:#57606a,stroke:#57606a,color:#ffffff
-    classDef retrieval fill:#1b64be,stroke:#1b64be,color:#ffffff
-    classDef rerank fill:#6a4ce2,stroke:#6a4ce2,color:#ffffff
-    classDef generation fill:#0b7285,stroke:#0b7285,color:#ffffff
-    classDef abstain fill:#b02a37,stroke:#b02a37,color:#ffffff
-    classDef verify fill:#9a5200,stroke:#9a5200,color:#ffffff
-    class Q,T,A io
-    class B,E,F retrieval
-    class R rerank
-    class G generation
-    class N abstain
-    class C verify
+    classDef default fill:transparent,stroke:#8b949e,stroke-width:1px
 ```
 
 - **Documents:** text is extracted from the PDFs, cleaned of headers, contents pages and

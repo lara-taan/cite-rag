@@ -18,6 +18,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import unquote
 
+import anyio
 import uvicorn
 import yaml
 from fastapi import FastAPI, Header, HTTPException, Request
@@ -26,7 +27,7 @@ from fastapi.responses import StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from generate import ROOT
+from generate import ROOT, Stop
 from pipeline import Pipeline, built_in_collection, load_models
 from read_upload import UnreadableFile
 from uploads import UploadStore, extract_pages, make_passages
@@ -116,11 +117,15 @@ def create_app(config, pipeline=None, built_in=None, log=None):
         if collection is None:
             raise HTTPException(404, "This document is no longer here. Please add it again.")
 
+        stop = Stop()
+
         def results():
             """Runs the pipeline and writes its results as lines of JSON."""
             try:
                 with turns.turn() as waited:
-                    for event in state["pipeline"].ask(body.question, collection):
+                    if stop.stopped:  # the visitor left while waiting
+                        return
+                    for event in state["pipeline"].ask(body.question, collection, stop):
                         if event["type"] == "done":
                             log.write(source="built-in" if body.document_id is None else "upload", waited=waited,
                                       **{k: event[k] for k in ("language", "refused", "sentences")}, **event["seconds"])
@@ -128,10 +133,12 @@ def create_app(config, pipeline=None, built_in=None, log=None):
             except Busy:
                 yield json.dumps({"type": "error", "message": BUSY}) + "\n"
             except Exception as error:
+                if stop.stopped:  # not a failure: the visitor left and we cut the answer
+                    return
                 log.write(source="built-in" if body.document_id is None else "upload", error=type(error).__name__)
                 yield json.dumps({"type": "error", "message": "Something went wrong. Please try again."}) + "\n"
 
-        return StreamingResponse(close_when_left(results()), media_type="application/x-ndjson")
+        return StreamingResponse(close_when_left(results(), stop), media_type="application/x-ndjson")
 
     @app.post("/api/documents")
     async def add_document(request: Request, x_filename: str = Header(default="Your document", max_length=800)):
@@ -174,13 +181,24 @@ def create_app(config, pipeline=None, built_in=None, log=None):
     return app
 
 
-async def close_when_left(generator):
+async def close_when_left(generator, stop):
     """Stop working when the visitor closes the page, so the next person does not wait for nothing."""
+    def next_line():
+        line = next(generator, None)
+        if stop.stopped:  # the visitor left during this step, and nobody will ask for the next one
+            generator.close()
+        return line
+
     try:
-        while (line := await run_in_threadpool(next, generator, None)) is not None:
+        # abandon_on_cancel: do not wait for the current step before stopping it.
+        while (line := await anyio.to_thread.run_sync(next_line, abandon_on_cancel=True)) is not None:
             yield line
     finally:
-        generator.close()
+        stop.now()
+        try:
+            generator.close()
+        except ValueError:
+            pass  # still in its last step, which will close it
 
 
 if __name__ == "__main__":

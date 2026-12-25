@@ -57,8 +57,10 @@ class Pipeline:
         self.reranker.seen.clear()  # that cache was for tuning: do not keep visitors' questions
         return found
 
-    def ask(self, question, collection):
-        """Yields dictionaries: passages, text (pieces of the answer), answer, check (one per sentence), done."""
+    def ask(self, question, collection, stop=None):
+        """Yields dictionaries: passages, text (the answer so far), answer, check (one per sentence), done.
+
+        stop: a generate.Stop, to interrupt the writing."""
         a, f = self.config["answers"], self.config["faithfulness"]
         language, seconds = detect_language(question), {}
 
@@ -71,7 +73,7 @@ class Pipeline:
         start = time.perf_counter()
         text = ""
         if found[0][1] >= a["min_score"]:  # below: nothing relevant, so do not even try
-            for piece in self.writer.stream(build_messages(question, language, given)):
+            for piece in self.writer.stream(build_messages(question, language, given), stop):
                 text += piece
                 # Hold back the start of the text while it could still be the refusal code word.
                 if not REFUSAL.startswith(text.strip()) and REFUSAL not in text:
@@ -101,7 +103,7 @@ def load_models(config):
     e, m = r["embeddings"][r["final"]["embedding"]], a["models"][a["model"]]
     path = hf_hub_download(m["repo"], m["file"], revision=m["revision"])
     writer = LanguageModel(a["server"], path, a["context"], a["threads"], a["reading_threads"], a["port"],
-                           a["max_tokens"], config["seed"])
+                           a["max_tokens"], config["seed"], config["app"]["reading_batch"])
     return (SentenceTransformer(e["model"], revision=e["revision"], device="cpu"), Reranker(**r["reranker"]), writer,
             EntailmentModel(f["model"], f["revision"], f["window_sentences"]))
 

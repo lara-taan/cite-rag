@@ -73,6 +73,7 @@ faithfulness:
 
 app:
   time_log: logs/times.jsonl    # seconds per stage; never the questions or the documents
+  reading_batch: 256            # tokens read at once; small, so that a visitor who leaves frees the model in seconds
   max_waiting: 3                # questions waiting for their turn before we say "try later"
   max_megabytes: 10
   max_pages: 60

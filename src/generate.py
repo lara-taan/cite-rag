@@ -5,10 +5,13 @@ the question and a few numbered passages, and must cite them as [1], [2]...
 Code then checks what can be checked without a model: do the cited numbers
 exist, does every sentence have a citation, did the model refuse?
 """
+import http.client
 import json
 import os
 import re
+import socket
 import subprocess
+import threading
 import time
 from pathlib import Path
 
@@ -79,18 +82,47 @@ def parse_answer(text, n_passages):
     return {"refused": not sentences, "sentences": sentences, "invalid_citations": invalid}
 
 
+class Stop:
+    """Lets another thread interrupt an answer, for example when the visitor leaves.
+
+    The model reads the passages for about a minute before its first word. Nothing
+    can be checked in between, so stopping cuts the connection we are waiting on."""
+
+    def __init__(self):
+        self.stopped, self.connection, self.lock = False, None, threading.Lock()
+
+    def watch(self, connection):
+        with self.lock:
+            self.connection = connection
+            if self.stopped:
+                self.cut()
+
+    def now(self):
+        with self.lock:
+            self.stopped = True
+            self.cut()
+
+    def cut(self):
+        if self.connection:
+            try:
+                self.connection.shutdown(socket.SHUT_RDWR)
+            except OSError:
+                pass  # already closed
+
+
 class LanguageModel:
     """Starts llama.cpp's server for one model file, and stops it at the end.
 
     127.0.0.1 means that only this computer can reach the server."""
 
-    def __init__(self, server, model_path, context, threads, reading_threads, port, max_tokens, seed):
+    def __init__(self, server, model_path, context, threads, reading_threads, port, max_tokens, seed, reading_batch=2048):
         self.url = f"http://127.0.0.1:{port}"
         self.options = {"temperature": 0, "seed": seed, "max_tokens": max_tokens,
                         "chat_template_kwargs": {"enable_thinking": False}}
         self.process = subprocess.Popen(
             [os.environ.get("LLAMA_SERVER") or str(ROOT / server), "-m", str(model_path), "-c", str(context), "-t", str(threads),
              "-tb", str(reading_threads), "-np", "1",
+             "-b", str(reading_batch),  # it can only be interrupted between two batches
              "--cache-ram", "0",  # by default it keeps old prompts, up to 8 GB of memory
              "--host", "127.0.0.1", "--port", str(port)],
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -113,18 +145,26 @@ class LanguageModel:
         reply = reply.json()
         return reply["choices"][0]["message"]["content"].strip(), reply.get("timings", {})
 
-    def stream(self, messages):
+    def stream(self, messages, stop=None):
         """The same request, but yields the text piece by piece while it is written."""
-        body = {"messages": messages, **self.options, "stream": True}
-        # Leaving this block closes the connection, which also stops the writing.
-        with requests.post(self.url + "/v1/chat/completions", json=body, timeout=600, stream=True) as reply:
-            reply.raise_for_status()
-            for line in reply.iter_lines():  # each line is "data: {json}", then "data: [DONE]"
+        body = json.dumps({"messages": messages, **self.options, "stream": True})
+        connection = http.client.HTTPConnection(self.url.removeprefix("http://"), timeout=600)
+        try:
+            connection.connect()
+            if stop:
+                stop.watch(connection.sock)
+            connection.request("POST", "/v1/chat/completions", body, {"Content-Type": "application/json"})
+            reply = connection.getresponse()
+            if reply.status != 200:
+                raise RuntimeError(f"the language model server answered {reply.status}")
+            for line in reply:  # each line is "data: {json}", then "data: [DONE]"
                 if line.startswith(b"data: {"):
                     choices = json.loads(line[6:])["choices"]
                     piece = choices[0]["delta"].get("content") if choices else None
                     if piece:
                         yield piece
+        finally:
+            connection.close()  # this also stops the writing
 
     def close(self):
         self.process.terminate()

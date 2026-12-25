@@ -1,7 +1,9 @@
 """The web app with small fake models, so these tests take seconds, not minutes."""
+import asyncio
 import io
 import json
 import re
+import socket
 import threading
 import time
 
@@ -10,7 +12,7 @@ import pytest
 import yaml
 from fastapi.testclient import TestClient
 
-from generate import DONT_KNOW, REFUSAL, ROOT
+from generate import DONT_KNOW, REFUSAL, ROOT, LanguageModel, Stop
 from pipeline import Pipeline
 from read_upload import UnreadableFile, read_pages
 from server import Busy, TimeLog, Turns, close_when_left, create_app
@@ -45,7 +47,7 @@ class FakeWriter:
     def __init__(self, *pieces):
         self.pieces, self.messages = pieces, []
 
-    def stream(self, messages):
+    def stream(self, messages, stop=None):
         self.messages.append(messages)
         yield from self.pieces
 
@@ -108,7 +110,7 @@ def test_nothing_is_written_when_no_passage_is_relevant(tmp_path):
 
 def test_a_failure_gives_a_message_without_details(tmp_path):
     class Broken:
-        def stream(self, messages):
+        def stream(self, messages, stop=None):
             raise RuntimeError("secret path")
     client, _ = client_for(Broken(), tmp_path)
     for _ in range(CONFIG["app"]["max_waiting"] + 3):  # a failure must give its place back
@@ -215,7 +217,6 @@ def test_only_one_question_at_a_time_and_a_full_queue_refuses():
 
 
 def test_work_stops_when_the_visitor_leaves():
-    import asyncio
     stopped = []
 
     def results():
@@ -226,11 +227,49 @@ def test_work_stops_when_the_visitor_leaves():
             stopped.append(True)
 
     async def visit():
-        lines = close_when_left(results())
+        lines = close_when_left(results(), Stop())
         assert await anext(lines) == "one"
         await lines.aclose()
     asyncio.run(visit())
     assert stopped
+
+
+def test_leaving_before_the_first_word_frees_the_model_at_once():
+    """The fake model server is like the real one: silent while it reads the question,
+    and it hangs up when the visitor does."""
+    def serve(server):
+        connection, _ = server.accept()
+        while connection.recv(4096):
+            pass
+        connection.close()
+
+    with socket.create_server(("127.0.0.1", 0)) as silent:
+        threading.Thread(target=serve, args=(silent,), daemon=True).start()
+        model = LanguageModel.__new__(LanguageModel)  # without starting the real server
+        model.url, model.options = f"http://127.0.0.1:{silent.getsockname()[1]}", {}
+        turns, stop = Turns(max_waiting=1), Stop()
+
+        def results():
+            try:
+                with turns.turn():
+                    yield "passages"
+                    yield from model.stream([], stop)
+            except Exception:
+                yield "error"
+
+        async def visit():
+            lines = close_when_left(results(), stop)
+            assert await anext(lines) == "passages"
+            waiting = asyncio.create_task(anext(lines))
+            await asyncio.sleep(0.3)
+            waiting.cancel()  # what the web server does when the visitor leaves
+            with pytest.raises(asyncio.CancelledError):
+                await waiting
+        asyncio.run(visit())
+        start = time.perf_counter()
+        with turns.turn():
+            pass
+        assert time.perf_counter() - start < 2
 
 
 # --- Page ---

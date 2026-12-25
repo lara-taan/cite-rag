@@ -109,7 +109,8 @@ flowchart LR
    ```
 
 4. Start the app, then open http://127.0.0.1:7860. The first start downloads about
-   5 GB of models.
+   5 GB of models and indexes the passages (about 23 minutes on a 2-core laptop).
+   Later starts take about half a minute.
 
    ```powershell
    .\.venv\Scripts\python.exe src\gradio_app.py

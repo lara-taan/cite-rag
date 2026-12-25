@@ -75,7 +75,7 @@ enough to impress recruiters for AI Engineer roles.
 | 5. Better retrieval | Done 2026-12-24: hybrid + re-ranker, on test Recall@10 0.936, MRR 0.841 (BM25: 0.773, 0.521) |
 | 6. Answers | Done 2026-12-25: Qwen3-4B, on test 39 of 55 correct, 11 partly, 5 wrong; 13 of 14 unanswerable refused; checker recall 13/20, precision 13/27 |
 | 7. Product | Done 2026-12-25: Gradio interface, uploads, time log, tests, and a recorded demo video instead of an online demo |
-| 8. CV packaging | Not started |
+| 8. CV packaging | Done 2026-12-25: README with results, diagram, failures and demo video; MIT licence; CV bullets; setup tested from a fresh copy |
 | 9. Optional fine-tuning | Not started |
 
 ## Decisions
@@ -218,7 +218,8 @@ Record each decision here with its reason.
 - **Product (step 7): the Gradio interface only** (`src/gradio_app.py`, run it with
   `python src/gradio_app.py`). On 2026-12-25 the user stopped the Docker work,
   before anything was built. The earlier FastAPI page (`src/server.py`, `web/`)
-  still works and is tested; the user has not said whether to remove it.
+  was removed the same day at the user's request; it is in the Git history
+  (last in commit e0b5745).
 - **One pipeline (`src/pipeline.py`)** with the frozen step 6 settings feeds the
   interface. Only the 1,063 passages with `show_in_demo: true` are searched, so
   the benchmark scores (1,405 passages) do not describe the app exactly.
@@ -233,15 +234,26 @@ Record each decision here with its reason.
   instead of 78 s. On 12 random dev questions, 8 answers were identical to step
   6 and 4 differed slightly; median 68 s against 78 s.
 - **Demo video instead of an online demo (user's choice, 2026-12-25):**
-  `demo/citerag-demo.mp4`, 1 min 48 s, not in Git and not published yet. Recorded
+  `demo/citerag-demo.mp4`, 1 min 48 s, published in the repo (step 8). Recorded
   from the real app with automated clicks; waits are sped up and the real time
   is shown on screen.
 - **Name: CiteRAG** (user's choice, 2026-12-25); the GitHub repo is `cite-rag`.
   The local folder is still `rag-project`.
 
+- **Licences of this repo (step 8):** MIT for the code (user's choice); the test
+  set, demo video and image are CC BY-SA 4.0, because they contain extracts
+  from Saboor Yaraghi.
+- **README numbers are tested** (`tests/test_readme.py`): the scores must equal
+  those in `results/`. Change the results first, never the README alone.
+- **Setup tested in a fresh copy (2026-12-25):** packages, llama.cpp, documents,
+  identical passages, tests, and one answered question. The models came from the
+  local cache, so their 5 GB download was not retested. First indexing: about
+  23 minutes.
+- **CV bullets** are in `cv_bullets.md`, a local file kept out of Git.
+
 ## Known failures
 
-- Step 7: answers are slow on this laptop (9 questions in the FastAPI version:
+- Step 7: answers are slow on this laptop (9 questions in the old FastAPI version:
   median 96 s in total, including any wait). The models leave under 1 GB of
   memory free; with other programs open, one answer took 137 s to write.
   Answers are not word-for-word identical between runs, even at temperature 0

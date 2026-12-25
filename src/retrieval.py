@@ -26,7 +26,8 @@ class EmbeddingSearch:
         if path.exists():
             self.vectors = np.load(path)
         else:
-            self.vectors = self.model.encode(texts, batch_size=16, normalize_embeddings=True, show_progress_bar=False)
+            print(f"Indexing {len(texts)} passages. This happens once and can take many minutes on a CPU.", flush=True)
+            self.vectors = self.model.encode(texts, batch_size=16, normalize_embeddings=True, show_progress_bar=True)
             path.parent.mkdir(parents=True, exist_ok=True)
             np.save(path, self.vectors)
 

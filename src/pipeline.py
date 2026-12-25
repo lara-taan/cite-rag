@@ -2,7 +2,7 @@
 
 This is the frozen system of steps 5 and 6 in one place: hybrid search,
 re-ranking, a cited answer or "I don't know", then the faithfulness check.
-The web app (server.py) uses it for the built-in documents and for uploads.
+The interface (gradio_app.py) uses it for the built-in documents and for uploads.
 
 `ask` is a generator: it gives each result as soon as it is ready, because the
 whole answer takes more than a minute on a laptop.

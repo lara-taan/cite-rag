@@ -1,6 +1,6 @@
 """Step 7: read the text of an uploaded file (PDF or plain text).
 
-server.py runs this file as a separate program: the document arrives on standard
+uploads.py runs this file as a separate program: the document arrives on standard
 input and its pages leave on standard output, as JSON. So nothing is written to
 disk, and a broken or malicious PDF can be stopped without stopping the app.
 """

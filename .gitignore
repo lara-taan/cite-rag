@@ -13,5 +13,5 @@ data/processed/
 # Local programs (llama.cpp), downloaded, never committed
 tools/
 
-# Response times of the web app.
+# Response times of the app.
 logs/

@@ -61,6 +61,39 @@ def test_a_bad_file_gets_a_message_and_is_deleted(tmp_path):
     assert document is None and "could not be read" in message and not file.exists()
 
 
+def test_other_unusable_files_get_a_clear_message(tmp_path):
+    add = handlers(FakeWriter("x"), tmp_path)["add"]
+    too_big = b"x" * (CONFIG["app"]["max_megabytes"] * 1024 * 1024 + 1)
+    for data, words in [(b"\xff\xfe\x00binary", "not a PDF"), (b"Too short.", "no text"), (too_big, "larger than")]:
+        file = tmp_path / "file.txt"
+        file.write_bytes(data)
+        document, message, _ = add(str(file), None)
+        assert document is None and words in message and not file.exists()
+
+
+def test_a_failure_gives_a_message_without_details(tmp_path):
+    class Broken:
+        def stream(self, messages, stop=None):
+            raise RuntimeError("secret path")
+    steps = list(handlers(Broken(), tmp_path)["ask"]("Which optimizer is used?", BUILT_IN, None, VISITOR))
+    assert "Something went wrong" in steps[-1][0] and "secret" not in str(steps)
+
+
+def test_empty_and_huge_questions_are_refused(tmp_path):
+    writer = FakeWriter("x")
+    ask = handlers(writer, tmp_path)["ask"]
+    for question in ("", "ab", "x" * 501):
+        assert "3 to 500" in list(ask(question, BUILT_IN, None, VISITOR))[-1][0]
+    assert writer.messages == []
+
+
+def test_questions_and_uploads_share_one_queue(tmp_path):
+    pipeline, built_in = make(FakeWriter("x"))
+    demo = create_demo(CONFIG, pipeline, built_in, TimeLog(tmp_path / "times.jsonl"))
+    heavy = [f for f in demo.fns.values() if f.fn and f.fn.__name__ in ("ask", "add")]
+    assert len(heavy) == 2 and all((f.concurrency_id, f.concurrency_limit) == ("models", 1) for f in heavy)
+
+
 def test_the_stop_button_ends_only_that_visitors_answer(tmp_path):
     seen = []
 

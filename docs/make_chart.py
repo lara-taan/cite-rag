@@ -22,17 +22,14 @@ def bar(x, y, length):
 
 def draw(scores, n, theme):
     c, bottom = THEMES[theme], TOP + ROW * len(METHODS)
-    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {bottom + 34}" role="img" '
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {bottom + 6}" role="img" '
            'font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">',
            '<title>Retrieval on the held-out test set</title>',
            f'<text x="0" y="18" font-size="15" font-weight="600" fill="{c["text"]}">Retrieval on the held-out test set</text>',
-           f'<text x="0" y="38" font-size="12" fill="{c["soft"]}">{n} answerable questions, 1,405 passages. Higher is better.</text>']
+           f'<text x="0" y="38" font-size="12" fill="{c["soft"]}">{n} answerable questions, 1,405 passages. Scale from 0 to 1, higher is better.</text>']
     for measure, title, left in PANELS:
         out.append(f'<text x="{left}" y="{TOP - 14}" font-size="13" font-weight="600" fill="{c["text"]}">{title}</text>')
-        for tick in (0, 0.5, 1):
-            x = left + tick * FULL
-            out.append(f'<path d="M{x} {TOP - 4}V{bottom}" stroke="{c["grid"]}"/>'
-                       f'<text x="{x}" y="{bottom + 18}" font-size="11" text-anchor="middle" fill="{c["soft"]}">{tick:g}</text>')
+        out.append(f'<path d="M{left} {TOP - 4}V{bottom}" stroke="{c["grid"]}"/>')
         for i, (key, _) in enumerate(METHODS):
             score, y = scores[key][measure], TOP + 6 + i * ROW
             colour = c["used"] if key == METHODS[-1][0] else c["other"]

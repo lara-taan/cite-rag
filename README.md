@@ -66,19 +66,20 @@ The [faithfulness section](#faithfulness-verification) explains why this sentenc
 ## Architecture
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 420, "rankSpacing": 34, "nodeSpacing": 40}}}%%
 flowchart TB
     Q(["Question in English or French"])
-    Q --> B["<b>RETRIEVAL</b><br/>BM25<br/>exact words and names"]
-    Q --> E["<b>RETRIEVAL</b><br/>multilingual-e5-base<br/>meaning, across languages"]
-    B --> F["<b>RETRIEVAL</b><br/>Reciprocal rank fusion<br/>merges the two rankings"]
+    Q --> B["<b>RETRIEVAL</b><br/>BM25: exact words"]
+    Q --> E["<b>RETRIEVAL</b><br/>e5-base: meaning"]
+    B --> F["<b>RETRIEVAL</b><br/>Reciprocal rank fusion"]
     E --> F
-    F -->|top 20 passages| R["<b>RE-RANKING</b><br/>Multilingual cross-encoder<br/>reads question and passage together"]
-    R --> T{"Best score<br/>above threshold?"}
-    T -->|"yes: top 3 passages"| G["<b>GENERATION</b><br/>Qwen3-4B on llama.cpp<br/>writes 1 to 3 cited sentences"]
+    F -->|top 20 passages| R["<b>RE-RANKING</b><br/>Multilingual cross-encoder"]
+    R --> T{{"Best score above threshold?"}}
+    T -->|"yes: top 3 passages"| G["<b>GENERATION</b><br/>Qwen3-4B on llama.cpp"]
     T -->|no| N["<b>ABSTENTION</b><br/>I don't know"]
-    G -->|"replies NOT_FOUND"| N
-    G -->|answer| C["<b>VERIFICATION</b><br/>mDeBERTa entailment and number check<br/>each sentence against its cited passage"]
-    C --> A(["Answer with citations<br/>doubtful sentences marked"])
+    G -->|"no answer found"| N
+    G -->|"cited sentences"| C["<b>VERIFICATION</b><br/>Entailment and number checks"]
+    C --> A(["Answer with citations,<br/>doubtful sentences marked"])
 
     classDef io fill:#57606a,stroke:#57606a,color:#ffffff
     classDef retrieval fill:#1b64be,stroke:#1b64be,color:#ffffff
@@ -98,6 +99,8 @@ flowchart TB
   reference lists, then split into passages of about 250 words with a 50-word overlap.
 - **Retrieval:** BM25 finds exact names; embeddings match a French question with an English
   passage. Fusion uses ranks only, because the two scores are not on the same scale.
+- **Re-ranking:** a cross-encoder reads the question and each passage together, which is
+  more accurate than comparing vectors but slower, so it only reads the top 20.
 - **Abstention:** in the test run every refusal came from the language model. The score
   threshold never fired.
 - **Interface:** passages appear first, then the answer as it is written, then the checks.

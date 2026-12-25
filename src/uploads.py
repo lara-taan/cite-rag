@@ -49,6 +49,20 @@ def make_passages(pages, doc_id, settings, max_passages):
     return [{**p, "id": f"{doc_id}-{i:04d}", "doc_id": doc_id} for i, p in enumerate(passages)]
 
 
+def index_upload(data, title, pipeline, store, config, log):
+    """Read a file, make it searchable, and keep it in the store. Returns its secret id and size."""
+    s, doc_id = config["app"], store.new_id()
+    start = time.perf_counter()
+    pages = extract_pages(data, s["max_pages"], s["read_timeout_seconds"])
+    passages = make_passages(pages, doc_id, config["processing"], s["max_passages"])
+    read = time.perf_counter()
+    source = {"title": title, "author": "", "item_url": "", "licence": "", "licence_url": ""}
+    store.add(doc_id, pipeline.new_collection(passages, {doc_id: source}))
+    log.write(source="new upload", pages=len(pages), passages=len(passages),
+              read=round(read - start, 2), index=round(time.perf_counter() - read, 2))
+    return {"document_id": doc_id, "title": title, "pages": len(pages), "passages": len(passages)}
+
+
 class UploadStore:
     def __init__(self, max_documents, minutes, clock=time.monotonic):
         self.max_documents, self.seconds, self.clock = max_documents, minutes * 60, clock

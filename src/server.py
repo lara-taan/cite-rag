@@ -14,8 +14,6 @@ import os
 import threading
 import time
 from contextlib import asynccontextmanager, contextmanager
-from datetime import datetime, timezone
-from pathlib import Path
 from urllib.parse import unquote
 
 import anyio
@@ -30,7 +28,8 @@ from pydantic import BaseModel, Field
 from generate import ROOT, Stop
 from pipeline import Pipeline, built_in_collection, load_models
 from read_upload import UnreadableFile
-from uploads import UploadStore, extract_pages, make_passages
+from times import TimeLog
+from uploads import UploadStore, index_upload
 
 
 BUSY = "Too many people are using the demo. Please try again in a few minutes."
@@ -39,18 +38,6 @@ BUSY = "Too many people are using the demo. Please try again in a few minutes."
 class Question(BaseModel):
     question: str = Field(min_length=3, max_length=500)
     document_id: str | None = None  # None: ask the built-in documents
-
-
-class TimeLog:
-    """One line per question: how long each stage took. Never the question, the answer or the document."""
-
-    def __init__(self, path):
-        self.path = Path(path)
-
-    def write(self, **fields):
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        with open(self.path, "a", encoding="utf-8") as f:
-            f.write(json.dumps({"time": datetime.now(timezone.utc).isoformat(timespec="seconds"), **fields}) + "\n")
 
 
 class Busy(Exception):
@@ -150,19 +137,10 @@ def create_app(config, pipeline=None, built_in=None, log=None):
             if len(data) > limit:
                 raise HTTPException(413, f"This file is larger than {s['max_megabytes']} MB.")
         title = unquote(x_filename)[:120]
-        doc_id = store.new_id()
 
         def index():
             with turns.turn():
-                start = time.perf_counter()
-                pages = extract_pages(bytes(data), s["max_pages"], s["read_timeout_seconds"])
-                passages = make_passages(pages, doc_id, config["processing"], s["max_passages"])
-                read = time.perf_counter()
-                source = {"title": title, "author": "", "item_url": "", "licence": "", "licence_url": ""}
-                store.add(doc_id, state["pipeline"].new_collection(passages, {doc_id: source}))
-                log.write(source="new upload", pages=len(pages), passages=len(passages),
-                          read=round(read - start, 2), index=round(time.perf_counter() - read, 2))
-                return {"document_id": doc_id, "title": title, "pages": len(pages), "passages": len(passages)}
+                return index_upload(bytes(data), title, state["pipeline"], store, config, log)
 
         try:
             return await run_in_threadpool(index)

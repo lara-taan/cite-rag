@@ -15,8 +15,8 @@ from fastapi.testclient import TestClient
 from generate import DONT_KNOW, REFUSAL, ROOT, LanguageModel, Stop
 from pipeline import Pipeline
 from read_upload import UnreadableFile, read_pages
-from server import Busy, TimeLog, Turns, close_when_left, create_app
-from summarize_times import summarize
+from server import Busy, Turns, close_when_left, create_app
+from times import TimeLog, summarize
 from uploads import UploadStore, make_passages
 
 CONFIG = yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf-8"))

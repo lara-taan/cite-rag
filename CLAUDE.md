@@ -38,8 +38,8 @@ enough to impress recruiters for AI Engineer roles.
    one table.
 6. **Answers**: generation with citations and "I don't know", plus the
    faithfulness checker, with a measure of how often the checker is right.
-7. **Product**: FastAPI, simple web app with user uploads, response-time
-   logging, tests, Docker, and a live demo (for example on Hugging Face Spaces).
+7. **Product**: Gradio interface with user uploads, response-time logging,
+   tests, and possibly a live demo. (Docker dropped by the user, 2026-12-25.)
 8. **CV packaging**: README with architecture, results and known failures, and
    CV bullet points.
 9. **Optional**: fine-tune the embedding model or re-ranker (free Google Colab).
@@ -73,7 +73,7 @@ enough to impress recruiters for AI Engineer roles.
 | 4. Baseline | Done 2026-12-24: BM25 on dev, Recall@10 0.837, MRR 0.569 (English 0.946 / 0.667, French 0.500 / 0.268) |
 | 5. Better retrieval | Done 2026-12-24: hybrid + re-ranker, on test Recall@10 0.936, MRR 0.841 (BM25: 0.773, 0.521) |
 | 6. Answers | Done 2026-12-25: Qwen3-4B, on test 39 of 55 correct, 11 partly, 5 wrong; 13 of 14 unanswerable refused; checker recall 13/20, precision 13/27 |
-| 7. Product | Next: explain and wait for approval |
+| 7. Product | Gradio interface works locally (2026-12-25). Left: the user's decision on putting it online |
 | 8. CV packaging | Not started |
 | 9. Optional fine-tuning | Not started |
 
@@ -214,7 +214,34 @@ Record each decision here with its reason.
 - **Speed per question on this CPU:** search 6.8 s, answer 70.5 s (medians, test),
   checker 9.65 s per sentence. To solve in step 7.
 
+- **Product (step 7): the Gradio interface only** (`src/gradio_app.py`, run it with
+  `python src/gradio_app.py`). On 2026-12-25 the user stopped the Docker work,
+  before anything was built. The earlier FastAPI page (`src/server.py`, `web/`)
+  still works and is tested; the user has not said whether to remove it.
+- **One pipeline (`src/pipeline.py`)** with the frozen step 6 settings feeds the
+  interface. Only the 1,063 passages with `show_in_demo: true` are searched, so
+  the benchmark scores (1,405 passages) do not describe the app exactly.
+- **Uploads:** PDF or text, 10 MB and 60 pages at most, one per visitor, kept in
+  memory, forgotten after 30 minutes without a question. Gradio first writes
+  the file to a temporary folder; the app deletes it as soon as it is read.
+  Uploads are not benchmarked.
+- **Privacy:** the time log holds seconds per stage, never the question, answer
+  or document. Gradio's analytics, run history, monitoring and API are off.
+- **Leaving or pressing Stop** cuts the connection to the model, which reads 256
+  tokens at a time so that it can stop between batches: free again after 6 s
+  instead of 78 s. On 12 random dev questions, 8 answers were identical to step
+  6 and 4 differed slightly; median 68 s against 78 s.
+- **Online:** Hugging Face now needs a paid plan for Docker and CPU Spaces;
+  ZeroGPU is free but Gradio only, and would need the model code adapted to a
+  GPU. Publishing needs the user's explicit approval.
+
 ## Known failures
+
+- Step 7: answers are slow on this laptop (9 questions in the FastAPI version:
+  median 96 s in total, including any wait). The models leave under 1 GB of
+  memory free; with other programs open, one answer took 137 s to write.
+  Answers are not word-for-word identical between runs, even at temperature 0
+  (cause not isolated).
 
 - Step 6 (see `results/answers/failures.md`): all 5 wrong test answers had no
   evidence in the 3 passages; the model answers from a close passage instead of

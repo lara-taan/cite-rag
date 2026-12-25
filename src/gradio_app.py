@@ -40,9 +40,12 @@ TEXT = {
            "error": "Un problème est survenu. Veuillez réessayer.", "gone": "Ce document n'est plus là. Veuillez l'ajouter de nouveau.",
            "length": "Veuillez écrire une question de 3 à 500 caractères."},
 }
-INTRO = """# Ask the theses · Interroger les thèses
-Answers from ten open-licensed University of Ottawa theses and reports on AI, with their sources. Ask in English or French.
-*Des réponses tirées de dix thèses et rapports sur l'IA de l'Université d'Ottawa, avec leurs sources. Questions en français ou en anglais.*"""
+NAME = "CiteRAG"
+INTRO = f"""# {NAME}
+Ask questions about your documents, with citations / Posez vos questions sur vos documents, avec citations
+
+Try it on 10 open-licensed AI theses, or upload your own PDF.
+*Essayez-le sur 10 thèses en IA sous licence ouverte, ou ajoutez votre propre PDF.*"""
 WARNING = """Answers are written by a small language model and can be wrong: open the passages to check.
 *Les réponses sont écrites par un petit modèle de langue et peuvent être fausses : ouvrez les passages pour vérifier.*"""
 BUILT_IN, UPLOADED = "The ten documents / Les dix documents", "My document / Mon document"
@@ -183,7 +186,7 @@ def create_demo(config, pipeline, built_in, log):
         forget(document)
         return None, "Your document has been forgotten. / Votre document a été oublié.", gr.Radio(value=BUILT_IN), None
 
-    with gr.Blocks(title="Ask the theses", analytics_enabled=False, delete_cache=(600, 600)) as demo:
+    with gr.Blocks(title=NAME, analytics_enabled=False, delete_cache=(600, 600)) as demo:
         document = gr.State(None, delete_callback=forget)
         gr.Markdown(INTRO)
         question = gr.Textbox(label="Your question / Votre question", lines=2, max_lines=5, max_length=500, submit_btn=False)

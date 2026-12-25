@@ -1,4 +1,4 @@
-# Bilingual RAG over open-licensed AI theses
+# CiteRAG: bilingual RAG over open-licensed AI theses
 
 ## Goal
 

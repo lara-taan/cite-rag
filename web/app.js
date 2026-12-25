@@ -2,8 +2,8 @@
 // model is always added with textContent, never as HTML, so it cannot run code.
 const TEXT = {
   en: {
-    title: "Ask the theses", other: "Français",
-    intro: "Answers from ten open-licensed University of Ottawa theses and reports on AI, with their sources. Ask in English or French.",
+    other: "Français",
+    tryIt: "Try it on 10 open-licensed AI theses, or upload your own PDF.",
     searchIn: "Search in", builtIn: "The ten documents", add: "Add your own PDF or text", remove: "Forget my document",
     label: "Your question", send: "Ask", sources: "Passages given to the model",
     legend: "Marked sentences may not be supported by the passage they cite. The check is automatic and about half of its warnings are wrong: read the passage.",
@@ -22,8 +22,8 @@ const TEXT = {
                "What accuracy does GPT-5 reach on the Umple state machines?"],
   },
   fr: {
-    title: "Interroger les thèses", other: "English",
-    intro: "Des réponses tirées de dix thèses et rapports sur l'IA de l'Université d'Ottawa, sous licence ouverte, avec leurs sources. Posez vos questions en français ou en anglais.",
+    other: "English",
+    tryIt: "Essayez-le sur 10 thèses en IA sous licence ouverte, ou ajoutez votre propre PDF.",
     searchIn: "Chercher dans", builtIn: "Les dix documents", add: "Ajouter un PDF ou un texte", remove: "Oublier mon document",
     label: "Votre question", send: "Demander", sources: "Passages donnés au modèle",
     legend: "Les phrases marquées ne sont peut-être pas confirmées par le passage cité. La vérification est automatique et environ la moitié des alertes sont fausses : lisez le passage.",
@@ -62,7 +62,6 @@ function link(text, url) {
 
 function showTexts() {
   document.documentElement.lang = language;
-  document.title = t().title;
   for (const e of document.querySelectorAll("[data-t]")) e.textContent = t()[e.dataset.t];
   $("language").textContent = t().other;
   $("built-in").textContent = t().builtIn;

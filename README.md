@@ -1,4 +1,6 @@
-# Question answering over open-licensed AI theses
+# CiteRAG
+
+Ask questions about your documents, with citations / Posez vos questions sur vos documents, avec citations
 
 A question-answering system over English theses and reports on AI, machine
 learning and software engineering from uO Research, the University of Ottawa's

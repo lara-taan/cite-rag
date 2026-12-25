@@ -18,7 +18,7 @@ h1 { font: 600 1.75rem/1.2 Georgia, serif; margin: 0 0 .25rem; }
 h2 { font: 600 1.25rem/1.4 Georgia, serif; margin: 0 0 .5rem; overflow-wrap: anywhere; }
 h3 { font-size: 1rem; margin: 1.75rem 0 .5rem; }
 header p, footer { color: var(--soft); }
-header p { margin: 0; }
+header p { margin: 0 0 .3rem; }
 button, .add { font: inherit; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--ink);
   padding: .35rem .75rem; min-height: 2.5rem; cursor: pointer; }
 button:hover, .add:hover { border-color: var(--accent); }

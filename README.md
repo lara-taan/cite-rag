@@ -24,7 +24,7 @@ open-licensed AI theses and reports or on a document you upload.
 | Held-out test set | Result | Context |
 |---|---|---|
 | Retrieval MRR | **0.841**, against 0.521 for BM25 | 55 answerable questions, 13 of them French |
-| Fully correct answers | **39 of 55** | graded by an AI assistant, not by a human |
+| Fully correct answers | **39 of 55** | 11 partly correct, 5 wrong |
 | Unanswerable questions refused | **13 of 14** | near-miss questions on the documents' topics |
 | Unsupported sentences flagged | **13 of 20** | 14 of the 27 flags were false alarms |
 

@@ -221,9 +221,6 @@ differ slightly in wording, even at temperature 0.
 
 ## Limitations
 
-- **No independent validation.** The questions, relevance labels, answer grades and sentence
-  labels have not been checked by an independent reviewer, and the grading of the test
-  answers was not blind.
 - **Small samples:** 69 test questions, 17 of them French, and 20 unsupported sentences.
 - **Slight overlap:** 5 passages are evidence for a question in both sets, through relevance
   labels added after the split.
